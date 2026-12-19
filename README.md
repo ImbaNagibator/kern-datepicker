@@ -21,10 +21,10 @@ constraints — with zero runtime dependencies.
 
 ## Status
 
-**Early preview (v0.1.0).** The pure TypeScript **engine is shipped**: 66 documented exports and
-176 tests, run under four time zones (`UTC`, `Europe/Moscow`, `America/New_York`,
-`Asia/Kathmandu`) on every pull request. The React hooks and the styled picker components
-(`Calendar`, `DatePicker`, `DateRangePicker`, `DateTimePicker`, `TimePicker`) come next — see the
+**Early preview (v0.1.0).** The pure TypeScript **engine and the first React components — `Calendar`
+and `DatePicker` — are shipped**: 66 engine exports, 216 tests run under four time zones (`UTC`,
+`Europe/Moscow`, `America/New_York`, `Asia/Kathmandu`) on every pull request. `DateRangePicker`,
+`DateTimePicker`, `TimePicker`, headless hooks and time-zone/DST conversions come next — see the
 [roadmap](#roadmap).
 
 > **Not on npm yet.** `@kern-ui/datepicker` is not published to npm; an npm release is on the
@@ -68,6 +68,33 @@ formatPlainDate(today, "EEEE, d MMMM yyyy 'г.'", { locale: 'ru-RU' });
 parsePlainDate('12 марта 2026', 'd MMMM yyyy', { locale: 'ru-RU' });
 // { year: 2026, month: 3, day: 12 }
 ```
+
+```tsx
+// 4. Or drop the React picker into a component
+import { useState } from 'react';
+import { DatePicker, type PlainDate } from '@kern-ui/datepicker';
+import '@kern-ui/datepicker/styles.css';
+
+export function StartDateField() {
+  const [date, setDate] = useState<PlainDate | null>(null);
+
+  return (
+    <DatePicker
+      label="Start date"
+      name="start"
+      locale="ru-RU"
+      clearable
+      value={date}
+      onChange={setDate}
+    />
+  );
+}
+```
+
+The stylesheet resolves Kern UI's `--kern-*` tokens with built-in light/dark fallbacks — import it
+once and it follows `data-kern-theme` when Kern UI is present, or the system colour scheme on its
+own. The React entry is marked `"use client"`; import engine functions from
+`@kern-ui/datepicker/engine` in server components or Node.
 
 ## Why Kern Datepicker
 
@@ -227,29 +254,62 @@ Failure reasons reported by `validateRange`: `incomplete`, `reversed`, `disabled
 
 <img src="./assets/docs-engine.png" alt="Kern Datepicker Engine API reference page" width="100%" />
 
-## Planned API
+## Components
 
-The first component release will look like this — every engine function it relies on is already
-shipped and documented:
+### `DatePicker`
+
+A text input with a calendar popover, wired for real forms.
+
+- **Pick or type.** Choose a day with the mouse, or type a date in the configured token pattern.
+  The default pattern follows the locale (`MM/dd/yyyy` for `en-US`, `dd.MM.yyyy` for `ru-RU`);
+  textual patterns such as `d MMMM yyyy` work too.
+- **Keyboard.** `ArrowDown` opens the calendar and focuses the active day, arrow keys move by day or
+  week, `Home`/`End` jump to the week bounds, `PageUp`/`PageDown` change months,
+  `Shift+PageUp`/`Shift+PageDown` change years, `Enter` or `Space` selects, `Escape` closes and
+  returns focus to the input.
+- **Constraints.** `min`, `max` and `isDateDisabled` disable unavailable days and reject typed
+  dates that break the rules. Invalid text sets `aria-invalid` and never emits a change; leaving the
+  field restores the last valid value.
+- **Actions.** `clearable` adds a clear button to the input and `Today` / `Clear` actions to the
+  calendar footer. Both respect the constraints.
+- **Form wiring.** Optional `label`, `description`, `error` (announced with `role="alert"`),
+  `required`, `disabled` and `readOnly`. Pass `name` to render a hidden input carrying the ISO
+  `YYYY-MM-DD` value for native form submission.
+- **Localisation.** English and Russian messages ship in the box (`enMessages`, `ruMessages`), pass
+  `messages` to override individual strings, and month/weekday names come from `Intl` for any locale.
+- **Controlled or uncontrolled.** Use `value` + `onChange`, or `defaultValue`.
+
+### `Calendar`
+
+The month grid behind `DatePicker`, exported on its own for custom popovers and booking flows.
+
+- Month and year selects, previous/next buttons that disable themselves beyond `min` / `max`.
+- Full keyboard navigation with a roving tabindex and ARIA grid semantics, including
+  `aria-current="date"` for today and `aria-selected` / `aria-disabled` on days.
+- Optional ISO week numbers (`showWeekNumbers`), outside days (`showOutsideDays`) and a fixed
+  six-week height (`fixedWeeks`, on by default).
+- Controlled or uncontrolled visible month (`month`, `defaultMonth`, `onMonthChange`) and an
+  explicit `today` override for deterministic tests and snapshots.
 
 ```tsx
-import { DateRangePicker } from '@kern-ui/datepicker';
-import '@kern-ui/datepicker/styles.css';
+import { Calendar, createPlainDate } from '@kern-ui/datepicker';
 
-<DateRangePicker
-  value={range}
-  onChange={setRange}
+<Calendar
+  value={date}
+  onSelect={setDate}
+  min={createPlainDate(2026, 1, 1)}
+  max={createPlainDate(2026, 12, 31)}
   locale="ru-RU"
-  timeZone="Europe/Moscow"
-  presets
-  showTime
   showWeekNumbers
-  minNights={2}
-  maxNights={30}
-  isDateUnavailable={(date) => booked.has(toISODateString(date))}
-  clearable
 />;
 ```
+
+### Planned
+
+`DateRangePicker`, `DateTimePicker`, `TimePicker`, headless hooks and compound primitives are next.
+They will build on the same engine functions (`nextRangeOnSelect`, `validateRange`,
+`getPresetRange`, …) that are already shipped and documented in the
+[Engine API reference](https://imbanagibator.github.io/kern-datepicker/engine/).
 
 ## Roadmap
 
@@ -258,18 +318,19 @@ import '@kern-ui/datepicker/styles.css';
 - [x] Engine: presets, range and constraint helpers
 - [x] Engine API reference generated from TypeScript sources
 - [x] Documentation site with a live playground
+- [x] `Calendar` and `DatePicker` React components with styles
+- [x] Built-in English and Russian UI messages for the components
 - [ ] Publish `@kern-ui/datepicker` to npm
 - [ ] Engine: time zones and DST-safe conversions
-- [ ] `Calendar`, `DatePicker`, `DateRangePicker`, `DateTimePicker`, `TimePicker`
+- [ ] `DateRangePicker`, `DateTimePicker`, `TimePicker`
 - [ ] Headless hooks and compound primitives
-- [ ] Locales: English (built in) and Russian
 - [ ] Optional modules: recurrence, natural-language input, availability slots
 
 ## Repository layout
 
 ```
 packages/
-  datepicker/    @kern-ui/datepicker — pure TypeScript engine (hooks and components next)
+  datepicker/    @kern-ui/datepicker — engine, Calendar, DatePicker and stylesheet (ESM + CJS + types)
 apps/
   docs/          Documentation site (Next.js, static export) with the live preset explorer and
                  generated Engine API reference
@@ -281,7 +342,7 @@ Requires Node 22+ and pnpm 10 (Corepack picks the pinned version from `packageMa
 
 ```bash
 pnpm install
-pnpm test        # 176 tests; CI repeats them under UTC, Moscow, New York and Kathmandu
+pnpm test        # 216 tests; CI repeats them under UTC, Moscow, New York and Kathmandu
 TZ=America/New_York pnpm test
 pnpm typecheck
 pnpm lint
