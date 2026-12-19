@@ -1,0 +1,22 @@
+node_modules/
+dist/
+coverage/
+.turbo/
+.vitest/
+*.tsbuildinfo
+*.log
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
