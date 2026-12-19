@@ -1,17 +1,57 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { ThemeToggle } from '../components/ThemeToggle';
+import { SITE_URL } from '../lib/site';
 import './globals.css';
 
+const DESCRIPTION =
+  'An accessible, dependency-free date and time picker toolkit for React: civil-date engine, Intl formatting and parsing, range presets and constraint helpers, with a styled picker on the roadmap.';
+
+const SITE_TITLE = 'Kern Datepicker — React date and time picker without the date library';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(`${SITE_URL}/`),
   title: {
-    default: 'Kern Datepicker — React date and time picker without the date library',
+    default: SITE_TITLE,
     template: '%s · Kern Datepicker',
   },
-  description:
-    'An accessible, dependency-free date and time picker toolkit for React: civil-date engine, Intl formatting and parsing, range presets and constraint helpers, with a styled picker coming next.',
+  description: DESCRIPTION,
   applicationName: 'Kern Datepicker',
+  keywords: [
+    'react',
+    'datepicker',
+    'date picker',
+    'date range picker',
+    'calendar',
+    'time zones',
+    'intl',
+    'typescript',
+    'accessible',
+  ],
   alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    siteName: 'Kern Datepicker',
+    locale: 'en_US',
+    url: '/',
+    title: SITE_TITLE,
+    description: DESCRIPTION,
+    images: [
+      {
+        url: `${SITE_URL}/og.png`,
+        width: 1200,
+        height: 630,
+        alt: 'Kern Datepicker — dates, ranges and time zones without the date library',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: DESCRIPTION,
+    images: [`${SITE_URL}/og.png`],
+  },
 };
 
 export const viewport: Viewport = {
@@ -21,9 +61,16 @@ export const viewport: Viewport = {
   ],
 };
 
+// Applied before first paint so the page does not flash the wrong palette.
+// ThemeToggle reads the same storage key.
+const themeScript = `(function(){try{var t=localStorage.getItem('kern-dp-docs-theme')||'system';document.documentElement.setAttribute('data-kern-theme',t);}catch(e){}})();`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a className="dp-skip" href="#main">
           Skip to content
@@ -36,19 +83,23 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               </span>
               <span className="dp-brand__name">Kern Datepicker</span>
             </Link>
-            <nav className="dp-nav" aria-label="Primary">
-              <Link className="dp-nav__roadmap" href="/#roadmap">
-                Roadmap
-              </Link>
-              <Link href="/engine/">Engine API</Link>
-              <a
-                href="https://github.com/ImbaNagibator/kern-datepicker"
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub
-              </a>
-            </nav>
+            <div className="dp-header__right">
+              <nav className="dp-nav" aria-label="Primary">
+                <Link href="/engine/">Engine API</Link>
+                <Link className="dp-nav__roadmap" href="/#roadmap">
+                  Roadmap
+                </Link>
+                <a
+                  className="dp-nav__github"
+                  href="https://github.com/ImbaNagibator/kern-datepicker"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub
+                </a>
+              </nav>
+              <ThemeToggle />
+            </div>
           </div>
         </header>
         <main id="main">{children}</main>
