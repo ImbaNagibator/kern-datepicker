@@ -46,6 +46,28 @@ export type {
 export { parsePlainDate } from './parse';
 export type { ParseOptions } from './parse';
 
+export { PRESET_NAMES, getPresetRange, getPresetRanges } from './presets';
+export type { NamedDateRange, PresetName, PresetRangeOptions } from './presets';
+
+export {
+  clampDate,
+  countNights,
+  getRangeDays,
+  isDateAllowed,
+  isDateInRange,
+  isRangeAllowed,
+  nextRangeOnSelect,
+  normalizeRange,
+  validateRange,
+} from './constraints';
+export type {
+  DateLimitOptions,
+  RangeInvalidReason,
+  RangeLimitOptions,
+  RangePickResult,
+  RangeValidationResult,
+} from './constraints';
+
 export type {
   DateRange,
   MonthGridOptions,
