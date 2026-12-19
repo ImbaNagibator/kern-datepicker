@@ -7,6 +7,8 @@ Kern Datepicker is developed in its own repository as the flagship sibling of
 features most projects end up hand-rolling — presets, time zones, DST handling, segmented input and
 localisation — without pulling a date library into your bundle.
 
+**Docs and live playground:** https://imbanagibator.github.io/kern-datepicker/
+
 > **Status: early development.** The pure TypeScript engine is landing first; hooks and components
 > follow on top of it. APIs will move until `1.0`, so pin exact versions if you are reaching for it
 > today.
@@ -60,7 +62,7 @@ import '@kern-ui/datepicker/styles.css';
 - [ ] `Calendar`, `DatePicker`, `DateRangePicker`, `DateTimePicker`, `TimePicker`
 - [ ] Headless hooks and compound primitives
 - [ ] Locales: English (built in) and Russian
-- [ ] Documentation site with live playground
+- [x] Documentation site with live playground
 - [ ] Optional modules: recurrence, natural-language input, availability slots
 
 ## Repository layout
