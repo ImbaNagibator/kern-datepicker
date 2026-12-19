@@ -55,7 +55,7 @@ import '@kern-ui/datepicker/styles.css';
 
 - [x] Engine: civil dates, calendar math, ISO weeks, month grid
 - [x] Engine: formatting and parsing through `Intl` (token patterns, month names)
-- [ ] Engine: presets, range and constraint helpers
+- [x] Engine: presets, range and constraint helpers
 - [ ] Engine: time zones and DST-safe conversions
 - [ ] `Calendar`, `DatePicker`, `DateRangePicker`, `DateTimePicker`, `TimePicker`
 - [ ] Headless hooks and compound primitives
