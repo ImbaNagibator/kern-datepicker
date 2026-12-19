@@ -4,6 +4,7 @@ import { tokenizePattern, type FormatToken } from './tokens';
 import type { PlainDate } from './types';
 import { utcReferenceDate } from './utc';
 
+/** Options accepted by `parsePlainDate`. */
 export interface ParseOptions {
   /** BCP 47 language tag used to recognise month and weekday names. @default 'en-US' */
   readonly locale?: string;

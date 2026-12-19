@@ -16,15 +16,20 @@ export const PRESET_NAMES = [
   'lastYear',
 ] as const;
 
+/** Name of a built-in range preset. */
 export type PresetName = (typeof PRESET_NAMES)[number];
 
+/** Options that influence how a preset range is computed. */
 export interface PresetRangeOptions {
   /** First day of the week used by week-based presets. Defaults to Monday (1). */
   readonly weekStartsOn?: Weekday;
 }
 
+/** A preset name paired with the range it resolves to. */
 export interface NamedDateRange {
+  /** Preset identifier, for example `last7Days`. */
   readonly name: PresetName;
+  /** Inclusive range the preset resolves to for the given reference date. */
   readonly range: DateRange;
 }
 

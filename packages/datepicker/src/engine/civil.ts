@@ -1,6 +1,9 @@
 import type { PlainDate } from './types';
 
+/** Smallest supported year (1 CE). */
 export const MIN_YEAR = 1;
+
+/** Largest supported year (9999 CE). */
 export const MAX_YEAR = 9999;
 
 const MS_PER_DAY = 86_400_000;
@@ -88,14 +91,17 @@ export function comparePlainDate(a: PlainDate, b: PlainDate): number {
   return a.day - b.day;
 }
 
+/** Whether two civil dates fall on the same calendar day. */
 export function isSamePlainDate(a: PlainDate, b: PlainDate): boolean {
   return a.year === b.year && a.month === b.month && a.day === b.day;
 }
 
+/** Whether `a` falls before `b` chronologically. */
 export function isBeforePlainDate(a: PlainDate, b: PlainDate): boolean {
   return comparePlainDate(a, b) < 0;
 }
 
+/** Whether `a` falls after `b` chronologically. */
 export function isAfterPlainDate(a: PlainDate, b: PlainDate): boolean {
   return comparePlainDate(a, b) > 0;
 }

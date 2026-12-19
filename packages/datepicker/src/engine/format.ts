@@ -11,13 +11,16 @@ export type { FormatToken } from './tokens';
  */
 export const DEFAULT_LOCALE = 'en-US';
 
+/** Options accepted by `formatPlainDate`. */
 export interface FormatOptions {
   /** BCP 47 language tag, for example `ru-RU` or `de-DE`. @default 'en-US' */
   readonly locale?: string;
 }
 
+/** Length of a localised weekday label: `long` ("Monday"), `short` ("Mon") or `narrow` ("M"). */
 export type WeekdayLabelStyle = 'long' | 'short' | 'narrow';
 
+/** Options accepted by `getWeekdayLabels`. */
 export interface WeekdayLabelsOptions {
   /** BCP 47 language tag. @default 'en-US' */
   readonly locale?: string;
@@ -27,8 +30,11 @@ export interface WeekdayLabelsOptions {
   readonly weekStartsOn?: Weekday;
 }
 
+/** A weekday value paired with its localised label. */
 export interface WeekdayLabel {
+  /** Day of the week the label belongs to (0 = Sunday). */
   readonly weekday: Weekday;
+  /** Localised text, for example "Mon" or "пн". */
   readonly label: string;
 }
 
