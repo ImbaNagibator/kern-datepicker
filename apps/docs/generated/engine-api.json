@@ -1,0 +1,666 @@
+{
+  "civil": [
+    {
+      "name": "MIN_YEAR",
+      "kind": "const",
+      "signature": "const MIN_YEAR: 1",
+      "description": "Smallest supported year (1 CE)."
+    },
+    {
+      "name": "MAX_YEAR",
+      "kind": "const",
+      "signature": "const MAX_YEAR: 9999",
+      "description": "Largest supported year (9999 CE)."
+    },
+    {
+      "name": "isLeapYear",
+      "kind": "function",
+      "signature": "isLeapYear(year: number): boolean",
+      "description": "Whether `year` is a leap year in the proleptic Gregorian calendar.",
+      "tags": []
+    },
+    {
+      "name": "daysInMonth",
+      "kind": "function",
+      "signature": "daysInMonth(year: number, month: number): number",
+      "description": "Number of days in a month. `month` is 1-based.",
+      "tags": []
+    },
+    {
+      "name": "isValidPlainDate",
+      "kind": "function",
+      "signature": "isValidPlainDate(date: PlainDate): boolean",
+      "description": "Checks that every component is an integer and that the day exists in its month.",
+      "tags": []
+    },
+    {
+      "name": "createPlainDate",
+      "kind": "function",
+      "signature": "createPlainDate(year: number, month: number, day: number): PlainDate",
+      "description": "Creates a civil date after validating it. Throws a `RangeError` for\nimpossible dates such as 2025-02-29 or 2026-13-01.",
+      "tags": []
+    },
+    {
+      "name": "toEpochDay",
+      "kind": "function",
+      "signature": "toEpochDay(date: PlainDate): number",
+      "description": "Days since 1970-01-01 for a civil date. Negative before the epoch.",
+      "tags": []
+    },
+    {
+      "name": "fromEpochDay",
+      "kind": "function",
+      "signature": "fromEpochDay(epochDay: number): PlainDate",
+      "description": "Inverse of `toEpochDay`. Throws a `RangeError` when the result leaves years 1–9999.",
+      "tags": []
+    },
+    {
+      "name": "comparePlainDate",
+      "kind": "function",
+      "signature": "comparePlainDate(a: PlainDate, b: PlainDate): number",
+      "description": "Chronological comparison: negative when `a` is earlier, positive when `b` is earlier.",
+      "tags": []
+    },
+    {
+      "name": "isSamePlainDate",
+      "kind": "function",
+      "signature": "isSamePlainDate(a: PlainDate, b: PlainDate): boolean",
+      "description": "Whether two civil dates fall on the same calendar day.",
+      "tags": []
+    },
+    {
+      "name": "isBeforePlainDate",
+      "kind": "function",
+      "signature": "isBeforePlainDate(a: PlainDate, b: PlainDate): boolean",
+      "description": "Whether `a` falls before `b` chronologically.",
+      "tags": []
+    },
+    {
+      "name": "isAfterPlainDate",
+      "kind": "function",
+      "signature": "isAfterPlainDate(a: PlainDate, b: PlainDate): boolean",
+      "description": "Whether `a` falls after `b` chronologically.",
+      "tags": []
+    },
+    {
+      "name": "addDays",
+      "kind": "function",
+      "signature": "addDays(date: PlainDate, amount: number): PlainDate",
+      "description": "Adds a number of calendar days. Negative amounts move backwards.",
+      "tags": []
+    },
+    {
+      "name": "addMonths",
+      "kind": "function",
+      "signature": "addMonths(date: PlainDate, amount: number): PlainDate",
+      "description": "Adds a number of calendar months. The day is clamped to the length of the\ntarget month: Jan 31 + 1 month = Feb 28 (or Feb 29 in a leap year).",
+      "tags": []
+    },
+    {
+      "name": "addYears",
+      "kind": "function",
+      "signature": "addYears(date: PlainDate, amount: number): PlainDate",
+      "description": "Adds a number of years, clamping Feb 29 to Feb 28 in non-leap years.",
+      "tags": []
+    },
+    {
+      "name": "differenceInDays",
+      "kind": "function",
+      "signature": "differenceInDays(later: PlainDate, earlier: PlainDate): number",
+      "description": "Whole calendar days from `earlier` to `later`. Positive when `later` is\nafter `earlier`, negative when it is before. A civil date has no time zone,\nso a DST transition can never make this value fractional.",
+      "tags": []
+    },
+    {
+      "name": "plainDateFromDate",
+      "kind": "function",
+      "signature": "plainDateFromDate(date: Date): PlainDate",
+      "description": "Reads the local calendar date of a `Date` object. The time of day is ignored.\nThrows a `RangeError` for an invalid `Date`.",
+      "tags": []
+    },
+    {
+      "name": "dateFromPlainDate",
+      "kind": "function",
+      "signature": "dateFromPlainDate(date: PlainDate): Date",
+      "description": "Creates a `Date` at local midnight on the given civil date.",
+      "tags": []
+    },
+    {
+      "name": "toISODateString",
+      "kind": "function",
+      "signature": "toISODateString(date: PlainDate): string",
+      "description": "Formats a civil date as `YYYY-MM-DD`. Years are always zero-padded to four digits.",
+      "tags": []
+    },
+    {
+      "name": "fromISODateString",
+      "kind": "function",
+      "signature": "fromISODateString(iso: string): PlainDate | null",
+      "description": "Parses a strict `YYYY-MM-DD` string. Returns `null` for anything else,\nincluding impossible dates like `2026-02-30`.",
+      "tags": []
+    }
+  ],
+  "calendar": [
+    {
+      "name": "getWeekday",
+      "kind": "function",
+      "signature": "getWeekday(date: PlainDate): Weekday",
+      "description": "Day of week for a civil date: 0 = Sunday … 6 = Saturday.",
+      "tags": []
+    },
+    {
+      "name": "getWeekdayOrder",
+      "kind": "function",
+      "signature": "getWeekdayOrder(weekStartsOn?: Weekday): Weekday[]",
+      "description": "Weekday values in display order, starting from `weekStartsOn` (Monday by default).",
+      "tags": []
+    },
+    {
+      "name": "startOfWeek",
+      "kind": "function",
+      "signature": "startOfWeek(date: PlainDate, weekStartsOn?: Weekday): PlainDate",
+      "description": "First day of the week containing `date`. Weeks start on Monday by default.",
+      "tags": []
+    },
+    {
+      "name": "endOfWeek",
+      "kind": "function",
+      "signature": "endOfWeek(date: PlainDate, weekStartsOn?: Weekday): PlainDate",
+      "description": "Last day of the week containing `date`. Weeks start on Monday by default.",
+      "tags": []
+    },
+    {
+      "name": "startOfMonth",
+      "kind": "function",
+      "signature": "startOfMonth(date: PlainDate): PlainDate",
+      "description": "First day of the month containing `date`.",
+      "tags": []
+    },
+    {
+      "name": "endOfMonth",
+      "kind": "function",
+      "signature": "endOfMonth(date: PlainDate): PlainDate",
+      "description": "Last day of the month containing `date`.",
+      "tags": []
+    },
+    {
+      "name": "eachDay",
+      "kind": "function",
+      "signature": "eachDay(start: PlainDate, end: PlainDate): PlainDate[]",
+      "description": "All days from `start` to `end`, inclusive. Returns an empty array when\n`end` is before `start`.",
+      "tags": []
+    },
+    {
+      "name": "getISOWeekNumber",
+      "kind": "function",
+      "signature": "getISOWeekNumber(date: PlainDate): number",
+      "description": "ISO 8601 week number (1–53) for a civil date.",
+      "tags": []
+    },
+    {
+      "name": "getISOWeekYear",
+      "kind": "function",
+      "signature": "getISOWeekYear(date: PlainDate): number",
+      "description": "ISO 8601 week-numbering year for a civil date. Differs from `date.year` at\nthe edges of the year: 2021-01-01 belongs to week 53 of 2020.",
+      "tags": []
+    },
+    {
+      "name": "getMonthGrid",
+      "kind": "function",
+      "signature": "getMonthGrid(year: number, month: number, options?: MonthGridOptions): MonthGridWeek[]",
+      "description": "Builds the weeks shown by a month calendar. Every row starts on\n`weekStartsOn` and contains seven consecutive days; days outside the month\nare included so the grid is always rectangular.\n\nWith `fixedWeeks` the grid is padded to six rows, which keeps the calendar\nheight stable while navigating between months.",
+      "tags": []
+    }
+  ],
+  "format": [
+    {
+      "name": "FormatToken",
+      "kind": "type",
+      "signature": "type FormatToken = \"yyyy\" | \"yy\" | \"MMMM\" | \"MMM\" | \"MM\" | \"M\" | \"dd\" | \"d\" | \"EEEE\" | \"EEE\" | \"EEEEE\"",
+      "description": "One of the date tokens understood by the format and parse functions."
+    },
+    {
+      "name": "DEFAULT_LOCALE",
+      "kind": "const",
+      "signature": "const DEFAULT_LOCALE: \"en-US\"",
+      "description": "Locale used when none is passed. A fixed default keeps server and client\nrenders identical; pass the user's locale explicitly when localising."
+    },
+    {
+      "name": "FormatOptions",
+      "kind": "interface",
+      "signature": "interface FormatOptions",
+      "description": "Options accepted by `formatPlainDate`.",
+      "members": [
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": "BCP 47 language tag, for example `ru-RU` or `de-DE`."
+        }
+      ]
+    },
+    {
+      "name": "WeekdayLabelStyle",
+      "kind": "type",
+      "signature": "type WeekdayLabelStyle = \"long\" | \"short\" | \"narrow\"",
+      "description": "Length of a localised weekday label: `long` (\"Monday\"), `short` (\"Mon\") or `narrow` (\"M\")."
+    },
+    {
+      "name": "WeekdayLabelsOptions",
+      "kind": "interface",
+      "signature": "interface WeekdayLabelsOptions",
+      "description": "Options accepted by `getWeekdayLabels`.",
+      "members": [
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": "BCP 47 language tag."
+        },
+        {
+          "name": "style",
+          "type": "WeekdayLabelStyle",
+          "optional": true,
+          "description": "`short` (\"Mon\"), `long` (\"Monday\") or `narrow` (\"M\")."
+        },
+        {
+          "name": "weekStartsOn",
+          "type": "Weekday",
+          "optional": true,
+          "description": "First day of the week. Defaults to Monday (1)."
+        }
+      ]
+    },
+    {
+      "name": "WeekdayLabel",
+      "kind": "interface",
+      "signature": "interface WeekdayLabel",
+      "description": "A weekday value paired with its localised label.",
+      "members": [
+        {
+          "name": "weekday",
+          "type": "Weekday",
+          "optional": false,
+          "description": "Day of the week the label belongs to (0 = Sunday)."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Localised text, for example \"Mon\" or \"пн\"."
+        }
+      ]
+    },
+    {
+      "name": "formatPlainDate",
+      "kind": "function",
+      "signature": "formatPlainDate(date: PlainDate, pattern: string, options?: FormatOptions): string",
+      "description": "Formats a civil date with a token pattern such as `d MMMM yyyy` or\n`EEEE, MMM d`. Supported tokens: `yyyy`, `yy`, `MMMM`, `MMM`, `MM`, `M`,\n`dd`, `d`, `EEEE`, `EEE`, `EEEEE`. Wrap literal text in single quotes:\n`d MMMM yyyy 'г.'`.\n\nNumeric tokens always use Latin digits and the pattern's punctuation;\nmonth and weekday names come from `Intl` for the requested locale.",
+      "tags": [
+        {
+          "name": "throws",
+          "text": "RangeError for unsupported tokens, unterminated quotes or an invalid locale."
+        }
+      ]
+    },
+    {
+      "name": "getWeekdayLabels",
+      "kind": "function",
+      "signature": "getWeekdayLabels(options?: WeekdayLabelsOptions): WeekdayLabel[]",
+      "description": "Localised weekday labels in display order, ready for a calendar header.\nThe order follows `weekStartsOn` (Monday by default).",
+      "tags": []
+    }
+  ],
+  "parse": [
+    {
+      "name": "ParseOptions",
+      "kind": "interface",
+      "signature": "interface ParseOptions",
+      "description": "Options accepted by `parsePlainDate`.",
+      "members": [
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": "BCP 47 language tag used to recognise month and weekday names."
+        }
+      ]
+    },
+    {
+      "name": "parsePlainDate",
+      "kind": "function",
+      "signature": "parsePlainDate(input: string, pattern: string, options?: ParseOptions): PlainDate | null",
+      "description": "Parses an input string against the same token pattern that `formatPlainDate`\naccepts, for example `dd.MM.yyyy` or `d MMMM yyyy`. Matching is anchored,\nsurrounding whitespace is ignored, month and weekday names are matched\ncase-insensitively for the locale, and runs of spaces in the input match\nliteral spaces in the pattern.\n\nReturns `null` when the input does not match or describes an impossible date\nsuch as 31 February. Weekday tokens are validated as text but not checked\nagainst the date.",
+      "tags": [
+        {
+          "name": "throws",
+          "text": "RangeError for unsupported tokens, repeated value tokens, a missing\nyear/month/day token or an invalid locale."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PRESET_NAMES",
+      "kind": "const",
+      "signature": "const PRESET_NAMES: readonly [\"today\", \"yesterday\", \"last7Days\", \"last30Days\", \"thisWeek\", \"lastWeek\", \"thisMonth\", \"lastMonth\", \"thisYear\", \"lastYear\"]",
+      "description": "Presets understood by `getPresetRange`, in the order they are usually shown."
+    },
+    {
+      "name": "PresetName",
+      "kind": "type",
+      "signature": "type PresetName = \"today\" | \"yesterday\" | \"last7Days\" | \"last30Days\" | \"thisWeek\" | \"lastWeek\" | \"thisMonth\" | \"lastMonth\" | \"thisYear\" | \"lastYear\"",
+      "description": "Name of a built-in range preset."
+    },
+    {
+      "name": "PresetRangeOptions",
+      "kind": "interface",
+      "signature": "interface PresetRangeOptions",
+      "description": "Options that influence how a preset range is computed.",
+      "members": [
+        {
+          "name": "weekStartsOn",
+          "type": "Weekday",
+          "optional": true,
+          "description": "First day of the week used by week-based presets. Defaults to Monday (1)."
+        }
+      ]
+    },
+    {
+      "name": "NamedDateRange",
+      "kind": "interface",
+      "signature": "interface NamedDateRange",
+      "description": "A preset name paired with the range it resolves to.",
+      "members": [
+        {
+          "name": "name",
+          "type": "PresetName",
+          "optional": false,
+          "description": "Preset identifier, for example `last7Days`."
+        },
+        {
+          "name": "range",
+          "type": "DateRange",
+          "optional": false,
+          "description": "Inclusive range the preset resolves to for the given reference date."
+        }
+      ]
+    },
+    {
+      "name": "getPresetRange",
+      "kind": "function",
+      "signature": "getPresetRange(name: PresetName, today: PlainDate, options?: PresetRangeOptions): DateRange",
+      "description": "Computes the range for a named preset relative to `today`. Every range is\ninclusive on both ends.\n\n- `last7Days` / `last30Days` include today: 7 and 30 days respectively.\n- `thisWeek` / `lastWeek` follow `weekStartsOn` (Monday by default).\n- `thisYear` runs from 1 January to `today`; `lastYear` is the full previous year.",
+      "tags": []
+    },
+    {
+      "name": "getPresetRanges",
+      "kind": "function",
+      "signature": "getPresetRanges(today: PlainDate, names?: readonly PresetName[], options?: PresetRangeOptions): NamedDateRange[]",
+      "description": "Computes several presets at once, preserving the order of `names` (`PRESET_NAMES` by default).",
+      "tags": []
+    }
+  ],
+  "constraints": [
+    {
+      "name": "DateLimitOptions",
+      "kind": "interface",
+      "signature": "interface DateLimitOptions",
+      "description": "Rules that limit which single dates can be picked.",
+      "members": [
+        {
+          "name": "min",
+          "type": "PlainDate",
+          "optional": true,
+          "description": "Earliest selectable date (inclusive)."
+        },
+        {
+          "name": "max",
+          "type": "PlainDate",
+          "optional": true,
+          "description": "Latest selectable date (inclusive)."
+        },
+        {
+          "name": "isDateDisabled",
+          "type": "(date: PlainDate) => boolean",
+          "optional": true,
+          "description": "Fine-grained rule: return `true` to disable a date."
+        }
+      ]
+    },
+    {
+      "name": "RangeLimitOptions",
+      "kind": "interface",
+      "signature": "interface RangeLimitOptions extends DateLimitOptions",
+      "description": "Rules that limit which ranges can be selected.",
+      "members": [
+        {
+          "name": "minNights",
+          "type": "number",
+          "optional": true,
+          "description": "Minimum number of nights between the bounds."
+        },
+        {
+          "name": "maxNights",
+          "type": "number",
+          "optional": true,
+          "description": "Maximum number of nights between the bounds. No limit by default."
+        },
+        {
+          "name": "requireAllDaysAllowed",
+          "type": "boolean",
+          "optional": true,
+          "description": "Whether every day between the bounds must be allowed. Defaults to `true`,\nso a range cannot jump over a disabled date unless explicitly permitted."
+        }
+      ]
+    },
+    {
+      "name": "RangeInvalidReason",
+      "kind": "type",
+      "signature": "type RangeInvalidReason = \"incomplete\" | \"reversed\" | \"disabled\" | \"contains-disabled\" | \"too-short\" | \"too-long\"",
+      "description": "Why `validateRange` rejected a range."
+    },
+    {
+      "name": "RangeValidationResult",
+      "kind": "type",
+      "signature": "type RangeValidationResult = { readonly valid: true; } | { readonly valid: false; readonly reason: RangeInvalidReason; }",
+      "description": "Result of `validateRange`: valid, or the first reason it failed."
+    },
+    {
+      "name": "RangePickResult",
+      "kind": "interface",
+      "signature": "interface RangePickResult",
+      "description": "Outcome of applying a date click to the current range selection.",
+      "members": [
+        {
+          "name": "range",
+          "type": "PartialDateRange",
+          "optional": false,
+          "description": "The range after the click."
+        },
+        {
+          "name": "complete",
+          "type": "boolean",
+          "optional": false,
+          "description": "`true` once both bounds are set, meaning a fresh click will start a new selection."
+        }
+      ]
+    },
+    {
+      "name": "isDateAllowed",
+      "kind": "function",
+      "signature": "isDateAllowed(date: PlainDate, options?: DateLimitOptions): boolean",
+      "description": "Whether a single date passes the `min`, `max` and `isDateDisabled` rules.",
+      "tags": []
+    },
+    {
+      "name": "clampDate",
+      "kind": "function",
+      "signature": "clampDate(date: PlainDate, limits: Pick<DateLimitOptions, 'min' | 'max'>): PlainDate",
+      "description": "Clamps a date into the `[min, max]` window. Expects `min` not to be after `max`.",
+      "tags": []
+    },
+    {
+      "name": "normalizeRange",
+      "kind": "function",
+      "signature": "normalizeRange(range: PartialDateRange): PartialDateRange",
+      "description": "Orders a range so `start` is never after `end`. Open bounds stay open.",
+      "tags": []
+    },
+    {
+      "name": "countNights",
+      "kind": "function",
+      "signature": "countNights(range: PartialDateRange): number | null",
+      "description": "Whole nights between the bounds: `end - start` in days. Returns `null` when\neither bound is missing. A reversed range yields a negative number, and a\nsame-day range yields 0.",
+      "tags": []
+    },
+    {
+      "name": "validateRange",
+      "kind": "function",
+      "signature": "validateRange(range: PartialDateRange, options?: RangeLimitOptions): RangeValidationResult",
+      "description": "Checks a range against the limit options and reports the first problem\nfound: `incomplete`, `reversed`, `disabled` (a bound is not allowed),\n`contains-disabled` (an interior day is not allowed), `too-short` or\n`too-long`.",
+      "tags": []
+    },
+    {
+      "name": "isRangeAllowed",
+      "kind": "function",
+      "signature": "isRangeAllowed(range: PartialDateRange, options?: RangeLimitOptions): boolean",
+      "description": "Convenience wrapper around `validateRange(...).valid`.",
+      "tags": []
+    },
+    {
+      "name": "getRangeDays",
+      "kind": "function",
+      "signature": "getRangeDays(range: PartialDateRange): PlainDate[]",
+      "description": "Every day covered by a complete, ordered range, both bounds included.\nReturns an empty array when the range is incomplete or reversed.",
+      "tags": []
+    },
+    {
+      "name": "isDateInRange",
+      "kind": "function",
+      "signature": "isDateInRange(date: PlainDate, range: PartialDateRange): boolean",
+      "description": "Whether `date` falls inside the range, bounds included. Open bounds do not\nrestrict that side, which makes the helper usable with half-selected ranges.\nA complete range whose start is after its end matches nothing.",
+      "tags": []
+    },
+    {
+      "name": "nextRangeOnSelect",
+      "kind": "function",
+      "signature": "nextRangeOnSelect(current: PartialDateRange, picked: PlainDate): RangePickResult",
+      "description": "State transition for range selection after the user picks a date.\n\n- With no selection, or after a completed range, the click starts a new range.\n- With only a start bound, the second click completes it. Clicking earlier\n  than the start swaps the bounds so the range is always ordered.",
+      "tags": []
+    }
+  ],
+  "types": [
+    {
+      "name": "PlainDate",
+      "kind": "interface",
+      "signature": "interface PlainDate",
+      "description": "A civil (time-zone-less) calendar date. `month` is 1-based: 1 = January,\n12 = December. Years are limited to the proleptic Gregorian range 1–9999.",
+      "members": [
+        {
+          "name": "year",
+          "type": "number",
+          "optional": false,
+          "description": "Calendar year, 1–9999."
+        },
+        {
+          "name": "month",
+          "type": "number",
+          "optional": false,
+          "description": "Month of the year, 1 (January) to 12 (December)."
+        },
+        {
+          "name": "day",
+          "type": "number",
+          "optional": false,
+          "description": "Day of the month, 1 to 28/29/30/31 depending on month and year."
+        }
+      ]
+    },
+    {
+      "name": "Weekday",
+      "kind": "type",
+      "signature": "type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6",
+      "description": "Day of week where 0 = Sunday and 6 = Saturday (same as `Date#getDay`)."
+    },
+    {
+      "name": "DateRange",
+      "kind": "interface",
+      "signature": "interface DateRange",
+      "description": "An inclusive date range: both `start` and `end` are part of the selection.",
+      "members": [
+        {
+          "name": "start",
+          "type": "PlainDate",
+          "optional": false,
+          "description": "First day of the range (inclusive)."
+        },
+        {
+          "name": "end",
+          "type": "PlainDate",
+          "optional": false,
+          "description": "Last day of the range (inclusive)."
+        }
+      ]
+    },
+    {
+      "name": "PartialDateRange",
+      "kind": "interface",
+      "signature": "interface PartialDateRange",
+      "description": "A range that may still be open on either side, as used while picking.",
+      "members": [
+        {
+          "name": "start",
+          "type": "PlainDate | null",
+          "optional": false,
+          "description": "Selected start day, or `null` while nothing is selected."
+        },
+        {
+          "name": "end",
+          "type": "PlainDate | null",
+          "optional": false,
+          "description": "Selected end day, or `null` while the range is open."
+        }
+      ]
+    },
+    {
+      "name": "MonthGridOptions",
+      "kind": "interface",
+      "signature": "interface MonthGridOptions",
+      "description": "Options accepted by `getMonthGrid`.",
+      "members": [
+        {
+          "name": "weekStartsOn",
+          "type": "Weekday",
+          "optional": true,
+          "description": "First day of the week. Defaults to Monday (1), following ISO 8601."
+        },
+        {
+          "name": "fixedWeeks",
+          "type": "boolean",
+          "optional": true,
+          "description": "Always return six weeks so the calendar height does not jump between months."
+        }
+      ]
+    },
+    {
+      "name": "MonthGridWeek",
+      "kind": "interface",
+      "signature": "interface MonthGridWeek",
+      "description": "One seven-day row of a month grid.",
+      "members": [
+        {
+          "name": "days",
+          "type": "readonly PlainDate[]",
+          "optional": false,
+          "description": "Consecutive days of the week, starting on the configured first day."
+        },
+        {
+          "name": "weekNumber",
+          "type": "number",
+          "optional": false,
+          "description": "ISO 8601 week number of the first day in the row."
+        }
+      ]
+    }
+  ]
+}
