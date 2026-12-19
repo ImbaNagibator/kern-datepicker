@@ -1,6 +1,13 @@
 import Link from 'next/link';
 import { PresetExplorer } from '../components/PresetExplorer';
 
+const installSnippet = `# @kern-ui/datepicker is not on npm yet — build it from the repository
+git clone https://github.com/ImbaNagibator/kern-datepicker.git
+cd kern-datepicker && pnpm install && pnpm build
+
+# package.json of your app
+"dependencies": { "@kern-ui/datepicker": "file:../kern-datepicker/packages/datepicker" }`;
+
 const features = [
   {
     glyph: '0kb',
@@ -34,6 +41,13 @@ const features = [
   },
 ];
 
+const stats = [
+  { value: '66', label: 'public exports' },
+  { value: '176', label: 'tests' },
+  { value: '4', label: 'time zones in CI' },
+  { value: '0', label: 'runtime dependencies' },
+];
+
 const roadmap: Array<{ label: string; done: boolean }> = [
   { label: 'Engine: civil dates, calendar math, ISO weeks, month grid', done: true },
   {
@@ -41,6 +55,7 @@ const roadmap: Array<{ label: string; done: boolean }> = [
     done: true,
   },
   { label: 'Engine: presets, range and constraint helpers', done: true },
+  { label: 'Engine API reference generated from TypeScript sources', done: true },
   { label: 'Engine: time zones and DST-safe conversions', done: false },
   { label: 'Calendar, DatePicker, DateRangePicker, DateTimePicker, TimePicker', done: false },
   { label: 'Headless hooks and compound primitives', done: false },
@@ -96,7 +111,7 @@ export default function HomePage() {
         <div className="dp-container dp-hero__inner">
           <span className="dp-eyebrow">
             <span className="dp-eyebrow__dot" aria-hidden="true" />
-            Early preview · v0.1.0 · engine shipped · MIT
+            Early preview · v0.1.0 · engine shipped · npm release coming · MIT
           </span>
           <h1 className="dp-hero__title">
             Dates, ranges and time zones —{' '}
@@ -106,7 +121,8 @@ export default function HomePage() {
             Kern Datepicker is an accessible date and time picker toolkit for React, developed in
             its own repository as the flagship sibling of Kern UI. It starts with a pure TypeScript
             engine that already handles civil dates, ISO weeks, month grids, localised formatting
-            and parsing, presets and range constraints — no React and no dependencies required.
+            and parsing, presets and range constraints — 66 documented exports, no React and no
+            dependencies required.
           </p>
           <div className="dp-actions">
             <a className="dp-button" href="#playground">
@@ -116,12 +132,30 @@ export default function HomePage() {
               Browse the engine API
             </Link>
           </div>
-          <div className="dp-install">
-            <span className="dp-install__prompt" aria-hidden="true">
-              $
-            </span>
-            <code>pnpm add @kern-ui/datepicker</code>
+          <div className="dp-hero__install">
+            <p className="dp-code__label">terminal + package.json</p>
+            <pre className="dp-code">
+              <code>{installSnippet}</code>
+            </pre>
+            <p className="dp-hero__note">
+              <span className="dp-note-badge">Heads-up</span>
+              <span>
+                @kern-ui/datepicker is not published to npm yet — the snippet links the built
+                package straight from the repository. An npm release is on the roadmap.
+              </span>
+            </p>
           </div>
+        </div>
+      </section>
+
+      <section className="dp-stats" aria-label="Project facts">
+        <div className="dp-container dp-stats__inner">
+          {stats.map((stat) => (
+            <div className="dp-stats__item" key={stat.label}>
+              <span className="dp-stats__value">{stat.value}</span>
+              <span className="dp-stats__label">{stat.label}</span>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -171,6 +205,15 @@ export default function HomePage() {
                 <code>{engineSnippet}</code>
               </pre>
             </div>
+          </div>
+          <div className="dp-cta-row">
+            <p>
+              <strong>Every export has a page.</strong> Signatures, JSDoc and examples are generated
+              from the TypeScript sources.
+            </p>
+            <Link className="dp-button dp-button--outline" href="/engine/">
+              Open the engine API
+            </Link>
           </div>
         </div>
       </section>
@@ -241,7 +284,8 @@ export default function HomePage() {
             <h2 className="dp-section__title">What the picker will look like</h2>
             <p className="dp-lead">
               This is the target API for the first component release — the engine functions it
-              relies on are already shipped.
+              relies on are already shipped and documented in the{' '}
+              <Link href="/engine/">engine reference</Link>.
             </p>
           </div>
           <pre className="dp-code">
