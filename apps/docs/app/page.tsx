@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { PresetExplorer } from '../components/PresetExplorer';
 
 const features = [
@@ -111,14 +112,9 @@ export default function HomePage() {
             <a className="dp-button" href="#playground">
               Try the engine
             </a>
-            <a
-              className="dp-button dp-button--outline"
-              href="https://github.com/ImbaNagibator/kern-datepicker"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View on GitHub
-            </a>
+            <Link className="dp-button dp-button--outline" href="/engine/">
+              Browse the engine API
+            </Link>
           </div>
           <div className="dp-install">
             <span className="dp-install__prompt" aria-hidden="true">
