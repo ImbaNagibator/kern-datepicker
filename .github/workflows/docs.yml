@@ -45,6 +45,9 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: /kern-datepicker
 
+      - name: Check site size and first-load weight budgets
+        run: node scripts/traffic-check.mjs --local
+
       - name: Configure Pages
         uses: actions/configure-pages@v6
 
