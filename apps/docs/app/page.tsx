@@ -44,8 +44,8 @@ const features = [
 ];
 
 const stats = [
-  { value: '66', label: 'public exports' },
-  { value: '176', label: 'tests' },
+  { value: '66', label: 'engine exports' },
+  { value: '216', label: 'tests' },
   { value: '4', label: 'time zones in CI' },
   { value: '0', label: 'runtime dependencies' },
 ];
