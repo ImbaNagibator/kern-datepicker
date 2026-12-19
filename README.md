@@ -8,6 +8,7 @@ An accessible, dependency-free date and time picker toolkit for React, built on 
 engine. Deterministic civil-date arithmetic, `Intl`-powered localisation, range presets and
 constraints — with zero runtime dependencies.
 
+[![npm version](https://img.shields.io/npm/v/@kernui/datepicker.svg?label=@kernui/datepicker)](https://www.npmjs.com/package/@kernui/datepicker)
 [![CI](https://github.com/ImbaNagibator/kern-datepicker/actions/workflows/ci.yml/badge.svg)](https://github.com/ImbaNagibator/kern-datepicker/actions/workflows/ci.yml)
 [![Docs](https://github.com/ImbaNagibator/kern-datepicker/actions/workflows/docs.yml/badge.svg)](https://github.com/ImbaNagibator/kern-datepicker/actions/workflows/docs.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
@@ -31,6 +32,7 @@ Published on npm as [`@kernui/datepicker`](https://www.npmjs.com/package/@kernui
 
 ```bash
 pnpm add @kernui/datepicker
+# npm install @kernui/datepicker · yarn add @kernui/datepicker · bun add @kernui/datepicker
 ```
 
 ```tsx
@@ -84,10 +86,11 @@ puts those cases in a tested engine first and layers hooks and components on top
   ambient time zones or the current clock, so results never depend on where the code runs.
 - **Localised through `Intl`.** Month and weekday names come from the platform, including genitive
   forms such as Russian «12 марта 2026».
-- **Accessible by default.** The upcoming components follow the WAI-ARIA Authoring Practices for
-  keyboard selection, range picking, focus management and screen-reader announcements.
-- **One theme with Kern UI.** The stylesheet will read the same `--kern-*` tokens as
-  [Kern UI](https://github.com/ImbaNagibator/kern-ui) and fall back to built-in defaults.
+- **Accessible by default.** `Calendar` and `DatePicker` follow the WAI-ARIA Authoring Practices
+  for keyboard selection, focus management and screen-reader announcements.
+- **One theme with Kern UI.** The stylesheet reads the same `--kern-*` tokens as
+  [Kern UI](https://github.com/ImbaNagibator/kern-ui) and falls back to built-in light and dark
+  defaults.
 
 ## What is in the engine
 

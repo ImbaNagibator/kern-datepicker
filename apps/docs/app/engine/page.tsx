@@ -37,14 +37,15 @@ export default function EnginePage() {
             <p className="dp-kicker">Engine API</p>
             <h1 className="engine__title">The engine behind the picker</h1>
             <p className="engine__lead">
-              The engine is the pure TypeScript layer that the upcoming React components are built
-              on — no React, no date library and no ambient clock. Every export below is grouped by
-              module, with signatures generated from source and a runnable example for each area.
+              The engine is the pure TypeScript layer that Calendar and DatePicker are built on — no
+              React, no date library and no ambient clock. Every export below is grouped by module,
+              with signatures generated from source and a runnable example for each area.
             </p>
             <p className="engine__note">
-              The first component release is on the <Link href="/#roadmap">roadmap</Link>. Until
-              then the engine can be used on its own: build the package from source and import from{' '}
-              <code>@kernui/datepicker</code>.
+              The components live in <code>@kernui/datepicker</code>; see the{' '}
+              <Link href="/#roadmap">roadmap</Link> for what is next. The engine can also be used on
+              its own: import from <code>@kernui/datepicker/engine</code> in any JavaScript
+              environment, with or without React.
             </p>
           </header>
 
