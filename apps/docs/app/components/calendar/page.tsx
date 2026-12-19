@@ -7,6 +7,7 @@ import {
   CalendarControlledMonthDemo,
   CalendarLocaleDemo,
 } from '../../../components/ComponentDemos';
+import { ComponentPlayground } from '../../../components/ComponentPlayground';
 import { PropsTable } from '../../../components/PropsTable';
 
 export const metadata: Metadata = {
@@ -117,6 +118,13 @@ export default function CalendarPage() {
             <CalendarControlledMonthDemo />
           </ComponentDemo>
         </div>
+      </section>
+
+      <section className="comp-section" aria-labelledby="playground">
+        <h2 className="engine__section-title" id="playground">
+          Playground
+        </h2>
+        <ComponentPlayground slug="calendar" />
       </section>
 
       <section className="comp-section" aria-labelledby="props">
