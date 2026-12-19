@@ -1,0 +1,55 @@
+name: Traffic guard
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  guard:
+    name: Check live site health, weight and safe traffic
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Check live site
+        id: check
+        continue-on-error: true
+        run: node scripts/traffic-check.mjs --live
+
+      - name: Open or update alert issue
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create ops --color B60205 --description "Operational alerts" --force >/dev/null 2>&1 || true
+          title="Traffic guard: live site check failed"
+          {
+            echo "The scheduled Traffic guard failed on $(date -u +%Y-%m-%dT%H:%MZ)."
+            echo
+            echo '```'
+            cat traffic-report.txt 2>/dev/null || echo 'No report was produced.'
+            echo '```'
+            echo
+            echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } > alert-body.txt
+          existing=$(gh issue list --state open --label ops --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file alert-body.txt
+          else
+            gh issue create --title "$title" --label ops --body-file alert-body.txt
+          fi
+
+      - name: Fail the run when the guard failed
+        if: steps.check.outcome == 'failure'
+        run: exit 1

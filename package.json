@@ -1,7 +1,7 @@
 {
   "name": "kern-datepicker",
   "private": true,
-  "description": "Monorepo for Kern Datepicker — an accessible, dependency-free date and time picker toolkit for React.",
+  "description": "Monorepo for Kern Datepicker \u2014 an accessible, dependency-free date and time picker toolkit for React.",
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@10.20.0",
@@ -17,7 +17,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "changeset": "changeset",
-    "version-packages": "changeset version"
+    "version-packages": "changeset version",
+    "traffic:check": "node scripts/traffic-check.mjs --live"
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.1",
