@@ -1,19 +1,23 @@
 {
   "name": "@kernui/datepicker",
   "version": "0.1.0",
-  "description": "Accessible, dependency-free date and time picker toolkit for React.",
+  "description": "Accessible, dependency-free date and time picker components for React: Calendar, DatePicker, Intl formatting and parsing, presets and range constraints on a pure TypeScript engine.",
   "keywords": [
     "react",
+    "react-components",
     "datepicker",
     "date-picker",
+    "date-range-picker",
     "calendar",
     "time-picker",
-    "date-range",
     "timezone",
+    "intl",
+    "localization",
     "accessible",
+    "a11y",
     "typescript"
   ],
-  "homepage": "https://github.com/ImbaNagibator/kern-datepicker#readme",
+  "homepage": "https://imbanagibator.github.io/kern-datepicker/",
   "bugs": {
     "url": "https://github.com/ImbaNagibator/kern-datepicker/issues"
   },

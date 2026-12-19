@@ -1,10 +1,15 @@
 # @kernui/datepicker
 
+[![npm version](https://img.shields.io/npm/v/@kernui/datepicker.svg?label=@kernui/datepicker)](https://www.npmjs.com/package/@kernui/datepicker)
+[![CI](https://github.com/ImbaNagibator/kern-datepicker/actions/workflows/ci.yml/badge.svg)](https://github.com/ImbaNagibator/kern-datepicker/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+
 Dates, ranges and time zones — without the date library. Accessible, dependency-free date and time
 picker components for React, built on a pure TypeScript engine with zero runtime dependencies.
 
 ```bash
 pnpm add @kernui/datepicker
+# npm install @kernui/datepicker · yarn add @kernui/datepicker · bun add @kernui/datepicker
 ```
 
 ```tsx

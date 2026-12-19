@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { PresetExplorer } from '../components/PresetExplorer';
 
-const installSnippet = `# @kernui/datepicker is not on npm yet — build it from the repository
-git clone https://github.com/ImbaNagibator/kern-datepicker.git
-cd kern-datepicker && pnpm install && pnpm build
+const installSnippet = `pnpm add @kernui/datepicker
 
-# package.json of your app
-"dependencies": { "@kernui/datepicker": "file:../kern-datepicker/packages/datepicker" }`;
+# React components: Calendar and DatePicker (client-side)
+import { DatePicker } from '@kernui/datepicker';
+import '@kernui/datepicker/styles.css';
+
+# Engine only — also works in server components and Node
+import { getPresetRange } from '@kernui/datepicker/engine';`;
 
 const features = [
   {
@@ -22,7 +24,7 @@ const features = [
   {
     glyph: 'Intl',
     title: 'Localised through Intl',
-    text: 'Month and weekday names come from the platform, including genitive forms such as Russian «12 марта 2026». English and Russian UI strings will ship with the components.',
+    text: 'Month and weekday names come from the platform, including genitive forms such as Russian «12 марта 2026». English and Russian UI messages ship with the components.',
   },
   {
     glyph: 'TZ',
@@ -32,12 +34,12 @@ const features = [
   {
     glyph: 'a11y',
     title: 'Accessible by default',
-    text: 'Keyboard selection, range picking without a mouse, focus management and screen-reader announcements follow the WAI-ARIA Authoring Practices from the first component.',
+    text: 'Calendar and DatePicker follow the WAI-ARIA Authoring Practices: full keyboard selection, roving focus, focus management and screen-reader announcements.',
   },
   {
     glyph: 'css',
     title: 'One theme with Kern UI',
-    text: 'The stylesheet reads the same --kern-* tokens as Kern UI and falls back to built-in defaults, so it inherits your theme when paired and still looks right on its own.',
+    text: 'The stylesheet reads the same --kern-* tokens as Kern UI and falls back to built-in light and dark defaults, so it inherits your theme when paired and still looks right on its own.',
   },
 ];
 
@@ -56,10 +58,13 @@ const roadmap: Array<{ label: string; done: boolean }> = [
   },
   { label: 'Engine: presets, range and constraint helpers', done: true },
   { label: 'Engine API reference generated from TypeScript sources', done: true },
+  { label: 'Calendar and DatePicker React components with token-driven styles', done: true },
+  {
+    label: 'Built-in English and Russian UI messages, dark mode and keyboard navigation',
+    done: true,
+  },
   { label: 'Engine: time zones and DST-safe conversions', done: false },
-  { label: 'Calendar, DatePicker, DateRangePicker, DateTimePicker, TimePicker', done: false },
-  { label: 'Headless hooks and compound primitives', done: false },
-  { label: 'Locales: English (built in) and Russian', done: false },
+  { label: 'DateRangePicker, DateTimePicker, TimePicker and headless hooks', done: false },
   {
     label: 'Optional modules: recurrence, natural-language input, availability slots',
     done: false,
@@ -111,7 +116,7 @@ export default function HomePage() {
         <div className="dp-container dp-hero__inner">
           <span className="dp-eyebrow">
             <span className="dp-eyebrow__dot" aria-hidden="true" />
-            Early preview · v0.1.0 · engine shipped · npm release coming · MIT
+            Early preview · v0.1.0 · engine + components · available on npm · MIT
           </span>
           <h1 className="dp-hero__title">
             Dates, ranges and time zones —{' '}
@@ -119,10 +124,11 @@ export default function HomePage() {
           </h1>
           <p className="dp-hero__lead">
             Kern Datepicker is an accessible date and time picker toolkit for React, developed in
-            its own repository as the flagship sibling of Kern UI. It starts with a pure TypeScript
-            engine that already handles civil dates, ISO weeks, month grids, localised formatting
-            and parsing, presets and range constraints — 66 documented exports, no React and no
-            dependencies required.
+            its own repository as the flagship sibling of Kern UI. A pure TypeScript engine — civil
+            dates, ISO weeks, month grids, Intl formatting and parsing, range presets and
+            constraints, 66 documented exports, zero dependencies — powers the first React
+            components: Calendar and DatePicker, with full keyboard support, localised names and
+            token-driven styles. DateRangePicker, DateTimePicker and TimePicker come next.
           </p>
           <div className="dp-actions">
             <a className="dp-button" href="#playground">
@@ -133,17 +139,10 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="dp-hero__install">
-            <p className="dp-code__label">terminal + package.json</p>
+            <p className="dp-code__label">terminal</p>
             <pre className="dp-code">
               <code>{installSnippet}</code>
             </pre>
-            <p className="dp-hero__note">
-              <span className="dp-note-badge">Heads-up</span>
-              <span>
-                @kernui/datepicker is not published to npm yet — the snippet links the built package
-                straight from the repository. An npm release is on the roadmap.
-              </span>
-            </p>
           </div>
         </div>
       </section>
@@ -280,11 +279,12 @@ export default function HomePage() {
       <section className="dp-section">
         <div className="dp-container">
           <div className="dp-section__head">
-            <p className="dp-kicker">Planned API</p>
-            <h2 className="dp-section__title">What the picker will look like</h2>
+            <p className="dp-kicker">Coming next</p>
+            <h2 className="dp-section__title">DateRangePicker</h2>
             <p className="dp-lead">
-              This is the target API for the first component release — the engine functions it
-              relies on are already shipped and documented in the{' '}
+              The range picker is next on the roadmap. The engine functions it builds on —{' '}
+              <code>nextRangeOnSelect</code>, <code>validateRange</code>, <code>countNights</code>{' '}
+              and the preset helpers — are already shipped and documented in the{' '}
               <Link href="/engine/">engine reference</Link>.
             </p>
           </div>
