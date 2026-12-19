@@ -73,7 +73,7 @@ export const ENGINE_SECTIONS: EngineSection[] = [
   fromISODateString,
   plainDateFromDate,
   toISODateString,
-} from '@kern-ui/datepicker';
+} from '@kernui/datepicker';
 
 const leapDay = createPlainDate(2024, 2, 29);
 toISODateString(addDays(leapDay, 1)); // '2024-03-01'
@@ -117,7 +117,7 @@ createPlainDate(2025, 2, 29); // throws RangeError: Day must be between 1 and 28
   getMonthGrid,
   getWeekday,
   startOfWeek,
-} from '@kern-ui/datepicker';
+} from '@kernui/datepicker';
 
 getWeekday(createPlainDate(2026, 12, 19)); // 6 — Saturday
 
@@ -161,7 +161,7 @@ eachDay(createPlainDate(2026, 12, 30), createPlainDate(2027, 1, 2)).length; // 4
   formatPlainDate,
   getWeekdayLabels,
   parsePlainDate,
-} from '@kern-ui/datepicker';
+} from '@kernui/datepicker';
 
 const date = createPlainDate(2026, 3, 12); // Thursday
 
@@ -206,7 +206,7 @@ getWeekdayLabels({ weekStartsOn: 1 }).map((day) => day.label);
   getPresetRange,
   getPresetRanges,
   toISODateString,
-} from '@kern-ui/datepicker';
+} from '@kernui/datepicker';
 
 const today = createPlainDate(2026, 12, 19); // Saturday
 
@@ -247,7 +247,7 @@ getPresetRanges(today, ['thisMonth', 'today']).map((preset) => preset.name);
   nextRangeOnSelect,
   toISODateString,
   validateRange,
-} from '@kern-ui/datepicker';
+} from '@kernui/datepicker';
 
 const booked = new Set(['2026-12-16']);
 const limits = {

@@ -45,10 +45,10 @@ jobs:
         run: pnpm build
 
       - name: Check package exports and type declarations
-        run: pnpm --filter @kern-ui/datepicker run check:package
+        run: pnpm --filter @kernui/datepicker run check:package
 
       - name: Check bundle size budget
-        run: pnpm --filter @kern-ui/datepicker run size
+        run: pnpm --filter @kernui/datepicker run size
 
   test:
     name: Test (TZ=${{ matrix.tz }})
@@ -79,4 +79,4 @@ jobs:
         run: pnpm test
 
       - name: Check engine coverage thresholds
-        run: pnpm --filter @kern-ui/datepicker run test:coverage
+        run: pnpm --filter @kernui/datepicker run test:coverage

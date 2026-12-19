@@ -6,7 +6,7 @@ import { ENGINE_SECTIONS, FORMAT_TOKENS } from '../../lib/engine-docs';
 export const metadata: Metadata = {
   title: 'Engine API',
   description:
-    'Reference for the @kern-ui/datepicker engine: civil dates and arithmetic, ISO weeks and month grids, Intl formatting and parsing, presets and range constraints.',
+    'Reference for the @kernui/datepicker engine: civil dates and arithmetic, ISO weeks and month grids, Intl formatting and parsing, presets and range constraints.',
   alternates: { canonical: '/engine/' },
 };
 
@@ -44,7 +44,7 @@ export default function EnginePage() {
             <p className="engine__note">
               The first component release is on the <Link href="/#roadmap">roadmap</Link>. Until
               then the engine can be used on its own: build the package from source and import from{' '}
-              <code>@kern-ui/datepicker</code>.
+              <code>@kernui/datepicker</code>.
             </p>
           </header>
 

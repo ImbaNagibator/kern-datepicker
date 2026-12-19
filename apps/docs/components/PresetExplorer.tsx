@@ -10,7 +10,7 @@ import {
   plainDateFromDate,
   toISODateString,
   type PresetName,
-} from '@kern-ui/datepicker';
+} from '@kernui/datepicker';
 
 const PRESET_LABELS: Record<PresetName, string> = {
   today: 'Today',
