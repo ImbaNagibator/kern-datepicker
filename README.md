@@ -16,6 +16,8 @@ constraints — with zero runtime dependencies.
 
 [Documentation](https://imbanagibator.github.io/kern-datepicker/) · [Engine API](https://imbanagibator.github.io/kern-datepicker/engine/) · [Kern UI](https://github.com/ImbaNagibator/kern-ui)
 
+<img src="./assets/docs-landing.png" alt="Kern Datepicker documentation landing page with live install command and stats" width="100%" />
+
 </div>
 
 ## Status
