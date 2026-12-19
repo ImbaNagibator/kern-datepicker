@@ -25,12 +25,15 @@ export interface RangeLimitOptions extends DateLimitOptions {
   readonly requireAllDaysAllowed?: boolean;
 }
 
+/** Why `validateRange` rejected a range. */
 export type RangeInvalidReason =
   'incomplete' | 'reversed' | 'disabled' | 'contains-disabled' | 'too-short' | 'too-long';
 
+/** Result of `validateRange`: valid, or the first reason it failed. */
 export type RangeValidationResult =
   { readonly valid: true } | { readonly valid: false; readonly reason: RangeInvalidReason };
 
+/** Outcome of applying a date click to the current range selection. */
 export interface RangePickResult {
   /** The range after the click. */
   readonly range: PartialDateRange;

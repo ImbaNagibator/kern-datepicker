@@ -13,6 +13,7 @@ export const FORMAT_TOKENS = [
   'EEEEE',
 ] as const;
 
+/** One of the date tokens understood by the format and parse functions. */
 export type FormatToken = (typeof FORMAT_TOKENS)[number];
 
 export type PatternPart =
