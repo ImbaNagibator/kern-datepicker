@@ -8,6 +8,7 @@ import {
   DatePickerTypingDemo,
   DatePickerWeekNumbersDemo,
 } from '../../../components/ComponentDemos';
+import { ComponentPlayground } from '../../../components/ComponentPlayground';
 import { PropsTable } from '../../../components/PropsTable';
 
 export const metadata: Metadata = {
@@ -138,6 +139,13 @@ export default function DatePickerPage() {
             <DatePickerWeekNumbersDemo />
           </ComponentDemo>
         </div>
+      </section>
+
+      <section className="comp-section" aria-labelledby="playground">
+        <h2 className="engine__section-title" id="playground">
+          Playground
+        </h2>
+        <ComponentPlayground slug="date-picker" />
       </section>
 
       <section className="comp-section" aria-labelledby="props">
