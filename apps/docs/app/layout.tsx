@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { SITE_URL } from '../lib/site';
+import '@kernui/datepicker/styles.css';
 import './globals.css';
 
 const DESCRIPTION =
@@ -85,10 +86,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </Link>
             <div className="dp-header__right">
               <nav className="dp-nav" aria-label="Primary">
-                <Link href="/engine/">Engine API</Link>
+                <Link href="/components/">Components</Link>
                 <Link className="dp-nav__roadmap" href="/#roadmap">
                   Roadmap
                 </Link>
+                <Link href="/engine/">Engine API</Link>
                 <a
                   className="dp-nav__github"
                   href="https://github.com/ImbaNagibator/kern-datepicker"

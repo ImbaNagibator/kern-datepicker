@@ -14,7 +14,7 @@ constraints — with zero runtime dependencies.
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Status: early preview](https://img.shields.io/badge/status-early%20preview-orange.svg)](#status)
 
-[Documentation](https://imbanagibator.github.io/kern-datepicker/) · [Engine API](https://imbanagibator.github.io/kern-datepicker/engine/) · [Kern UI](https://github.com/ImbaNagibator/kern-ui)
+[Documentation](https://imbanagibator.github.io/kern-datepicker/) · [Components](https://imbanagibator.github.io/kern-datepicker/components/) · [Engine API](https://imbanagibator.github.io/kern-datepicker/engine/) · [Kern UI](https://github.com/ImbaNagibator/kern-ui)
 
 <img src="./assets/docs-landing.png" alt="Kern Datepicker documentation landing page with live install command and stats" width="100%" />
 
@@ -237,7 +237,7 @@ Failure reasons reported by `validateRange`: `incomplete`, `reversed`, `disabled
 
 ## Components
 
-### `DatePicker`
+### [`DatePicker`](https://imbanagibator.github.io/kern-datepicker/components/date-picker/)
 
 A text input with a calendar popover, wired for real forms.
 
@@ -260,7 +260,7 @@ A text input with a calendar popover, wired for real forms.
   `messages` to override individual strings, and month/weekday names come from `Intl` for any locale.
 - **Controlled or uncontrolled.** Use `value` + `onChange`, or `defaultValue`.
 
-### `Calendar`
+### [`Calendar`](https://imbanagibator.github.io/kern-datepicker/components/calendar/)
 
 The month grid behind `DatePicker`, exported on its own for custom popovers and booking flows.
 

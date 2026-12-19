@@ -1,0 +1,292 @@
+{
+  "DatePicker": {
+    "description": "Date input with a calendar popover built on Calendar. Users can pick a day\nwith the mouse or keyboard, or type a date in the configured pattern. The\ncomponent is controlled (`value` + `onChange`) or uncontrolled\n(`defaultValue`), supports min/max and custom disabled dates, optional label,\ndescription and error wiring, a clear button, and localised strings.",
+    "props": [
+      {
+        "name": "value",
+        "description": "Selected date (controlled).",
+        "required": false,
+        "type": "PlainDate | null",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultValue",
+        "description": "Initial date for uncontrolled usage.",
+        "required": false,
+        "type": "PlainDate | null",
+        "defaultValue": "null"
+      },
+      {
+        "name": "onChange",
+        "description": "Called with the new date, or `null` when cleared.",
+        "required": false,
+        "type": "((value: PlainDate | null) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "locale",
+        "description": "BCP 47 locale for month names, the default format pattern and built-in\nstrings. English and Russian dictionaries ship in the box; other locales\nuse English strings and can be localised through `messages`.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "en-US"
+      },
+      {
+        "name": "weekStartsOn",
+        "description": "First day of the week. Defaults to Monday (1).",
+        "required": false,
+        "type": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+        "defaultValue": "1"
+      },
+      {
+        "name": "format",
+        "description": "Token pattern used to display and parse typed input. Defaults to the\nlocale's two-digit numeric format: `MM/dd/yyyy` for en-US, `dd.MM.yyyy` for\nru-RU, `yyyy/MM/dd` for ja-JP.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "min",
+        "description": "Earliest selectable date (inclusive).",
+        "required": false,
+        "type": "PlainDate",
+        "defaultValue": null
+      },
+      {
+        "name": "max",
+        "description": "Latest selectable date (inclusive).",
+        "required": false,
+        "type": "PlainDate",
+        "defaultValue": null
+      },
+      {
+        "name": "isDateDisabled",
+        "description": "Return true to disable a specific date.",
+        "required": false,
+        "type": "((date: PlainDate) => boolean)",
+        "defaultValue": null
+      },
+      {
+        "name": "showWeekNumbers",
+        "description": "Show ISO 8601 week numbers in the calendar.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "clearable",
+        "description": "Show a clear button while a date is selected, and a Clear action in the calendar.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "label",
+        "description": "Visible label associated with the input.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "description",
+        "description": "Helper text shown under the control while there is no error.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "error",
+        "description": "Validation message. Marks the control invalid and replaces the description.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "disabled",
+        "description": "Disable the control completely.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "readOnly",
+        "description": "Keep the value visible but prevent typing, clearing and opening the calendar.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "required",
+        "description": "Mark the field as required for assistive technology.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "placeholder",
+        "description": "Placeholder for an empty input. Defaults to a localised \"Choose a date\".",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "id",
+        "description": "Id for the input. Generated when omitted.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "name",
+        "description": "Name of a hidden input carrying the ISO value (`YYYY-MM-DD`) for native form submission.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "className",
+        "description": "Additional class names for the root element.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "messages",
+        "description": "Partial overrides for the built-in UI strings.",
+        "required": false,
+        "type": "Partial<DatePickerMessages>",
+        "defaultValue": null
+      },
+      {
+        "name": "today",
+        "description": "Overrides \"today\" — useful for tests and deterministic snapshots.",
+        "required": false,
+        "type": "PlainDate",
+        "defaultValue": null
+      },
+      {
+        "name": "invalid",
+        "description": "Force the invalid visual state without an error message.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      }
+    ]
+  },
+  "Calendar": {
+    "description": "Month calendar with full keyboard navigation (arrow keys, Home/End,\nPageUp/PageDown, Shift+PageUp/PageDown for years), month and year selects,\noptional ISO week numbers and disabled-date rules. It renders month and\nweekday names through Intl for the requested locale.",
+    "props": [
+      {
+        "name": "value",
+        "description": "Selected date.",
+        "required": false,
+        "type": "PlainDate | null",
+        "defaultValue": "null"
+      },
+      {
+        "name": "onSelect",
+        "description": "Called when an allowed date is picked with a click, Enter or Space.",
+        "required": false,
+        "type": "((date: PlainDate) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "month",
+        "description": "Visible month (controlled). Any date inside the month is accepted.",
+        "required": false,
+        "type": "PlainDate",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultMonth",
+        "description": "Initial visible month for uncontrolled usage. Defaults to the month of value or today.",
+        "required": false,
+        "type": "PlainDate",
+        "defaultValue": null
+      },
+      {
+        "name": "onMonthChange",
+        "description": "Called whenever the visible month changes.",
+        "required": false,
+        "type": "((month: PlainDate) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "locale",
+        "description": "BCP 47 locale for month and weekday names.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "en-US"
+      },
+      {
+        "name": "weekStartsOn",
+        "description": "First day of the week. Defaults to Monday (1).",
+        "required": false,
+        "type": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+        "defaultValue": "1"
+      },
+      {
+        "name": "min",
+        "description": "Earliest selectable date (inclusive).",
+        "required": false,
+        "type": "PlainDate",
+        "defaultValue": null
+      },
+      {
+        "name": "max",
+        "description": "Latest selectable date (inclusive).",
+        "required": false,
+        "type": "PlainDate",
+        "defaultValue": null
+      },
+      {
+        "name": "isDateDisabled",
+        "description": "Return true to disable a specific date.",
+        "required": false,
+        "type": "((date: PlainDate) => boolean)",
+        "defaultValue": null
+      },
+      {
+        "name": "showWeekNumbers",
+        "description": "Show ISO 8601 week numbers as the first column.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "showOutsideDays",
+        "description": "Render days that belong to the previous or next month.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "true"
+      },
+      {
+        "name": "fixedWeeks",
+        "description": "Always render six rows so the calendar height stays stable.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "true"
+      },
+      {
+        "name": "today",
+        "description": "Overrides \"today\" — useful for tests and deterministic snapshots.",
+        "required": false,
+        "type": "PlainDate",
+        "defaultValue": null
+      },
+      {
+        "name": "messages",
+        "description": "Partial overrides for the built-in UI strings.",
+        "required": false,
+        "type": "Partial<DatePickerMessages>",
+        "defaultValue": null
+      },
+      {
+        "name": "className",
+        "description": "Additional class names for the root element.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      }
+    ]
+  }
+}

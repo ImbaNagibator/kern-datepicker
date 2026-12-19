@@ -131,12 +131,15 @@ export default function HomePage() {
             token-driven styles. DateRangePicker, DateTimePicker and TimePicker come next.
           </p>
           <div className="dp-actions">
-            <a className="dp-button" href="#playground">
+            <Link className="dp-button" href="/components/date-picker/">
+              Open DatePicker
+            </Link>
+            <Link className="dp-button dp-button--outline" href="/components/calendar/">
+              Calendar
+            </Link>
+            <a className="dp-button dp-button--outline" href="#playground">
               Try the engine
             </a>
-            <Link className="dp-button dp-button--outline" href="/engine/">
-              Browse the engine API
-            </Link>
           </div>
           <div className="dp-hero__install">
             <p className="dp-code__label">terminal</p>
