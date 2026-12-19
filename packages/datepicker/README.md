@@ -33,6 +33,7 @@ marked `"use client"`; for server components or Node, import engine functions fr
 `@kernui/datepicker/engine`.
 
 - [Documentation](https://imbanagibator.github.io/kern-datepicker/) ·
+  [Components](https://imbanagibator.github.io/kern-datepicker/components/) ·
   [Engine API](https://imbanagibator.github.io/kern-datepicker/engine/)
 - [Source, issues and roadmap](https://github.com/ImbaNagibator/kern-datepicker)
 - [Kern UI](https://github.com/ImbaNagibator/kern-ui) — sibling component pack that shares the
