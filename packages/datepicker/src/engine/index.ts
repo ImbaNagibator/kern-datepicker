@@ -34,6 +34,18 @@ export {
   startOfWeek,
 } from './calendar';
 
+export { DEFAULT_LOCALE, formatPlainDate, getWeekdayLabels } from './format';
+export type {
+  FormatOptions,
+  FormatToken,
+  WeekdayLabel,
+  WeekdayLabelStyle,
+  WeekdayLabelsOptions,
+} from './format';
+
+export { parsePlainDate } from './parse';
+export type { ParseOptions } from './parse';
+
 export type {
   DateRange,
   MonthGridOptions,
