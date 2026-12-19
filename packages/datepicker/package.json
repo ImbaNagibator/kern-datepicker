@@ -1,0 +1,54 @@
+{
+  "name": "@kern-ui/datepicker",
+  "version": "0.1.0",
+  "description": "Accessible, dependency-free date and time picker toolkit for React.",
+  "keywords": [
+    "react",
+    "datepicker",
+    "date-picker",
+    "calendar",
+    "time-picker",
+    "date-range",
+    "timezone",
+    "accessible",
+    "typescript"
+  ],
+  "homepage": "https://github.com/ImbaNagibator/kern-datepicker#readme",
+  "bugs": {
+    "url": "https://github.com/ImbaNagibator/kern-datepicker/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ImbaNagibator/kern-datepicker.git",
+    "directory": "packages/datepicker"
+  },
+  "license": "MIT",
+  "author": "Dmitriy Zhuk",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsup": "^8.5.1",
+    "vitest": "^3.2.7"
+  }
+}
