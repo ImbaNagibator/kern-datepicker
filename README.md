@@ -11,11 +11,9 @@ constraints — with zero runtime dependencies.
 [![CI](https://github.com/ImbaNagibator/kern-datepicker/actions/workflows/ci.yml/badge.svg)](https://github.com/ImbaNagibator/kern-datepicker/actions/workflows/ci.yml)
 [![Docs](https://github.com/ImbaNagibator/kern-datepicker/actions/workflows/docs.yml/badge.svg)](https://github.com/ImbaNagibator/kern-datepicker/actions/workflows/docs.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Status: early preview](https://img.shields.io/badge/status-engine%20shipped%2C%20components%20next-orange.svg)](#status)
+[![Status: early preview](https://img.shields.io/badge/status-early%20preview-orange.svg)](#status)
 
 [Documentation](https://imbanagibator.github.io/kern-datepicker/) · [Engine API](https://imbanagibator.github.io/kern-datepicker/engine/) · [Kern UI](https://github.com/ImbaNagibator/kern-ui)
-
-<img src="./assets/docs-landing.png" alt="Kern Datepicker documentation landing page with the live preset explorer" width="100%" />
 
 </div>
 
@@ -27,53 +25,18 @@ and `DatePicker` — are shipped**: 66 engine exports, 216 tests run under four 
 `DateTimePicker`, `TimePicker`, headless hooks and time-zone/DST conversions come next — see the
 [roadmap](#roadmap).
 
-> **Not on npm yet.** `@kern-ui/datepicker` is not published to npm; an npm release is on the
-> roadmap. Until then, build the package from this repository and link it as a local dependency.
+Published on npm as [`@kernui/datepicker`](https://www.npmjs.com/package/@kernui/datepicker).
 
 ## Quick start
 
 ```bash
-# 1. Clone, install and build the package
-git clone https://github.com/ImbaNagibator/kern-datepicker.git
-cd kern-datepicker
-pnpm install
-pnpm build
-```
-
-```jsonc
-// 2. package.json of your app
-{
-  "dependencies": {
-    "@kern-ui/datepicker": "file:../kern-datepicker/packages/datepicker",
-  },
-}
-```
-
-```ts
-// 3. Use the engine — in React, Node or anywhere JavaScript runs
-import {
-  createPlainDate,
-  formatPlainDate,
-  getPresetRange,
-  parsePlainDate,
-} from '@kern-ui/datepicker';
-
-const today = createPlainDate(2026, 12, 19); // Saturday
-const range = getPresetRange('last7Days', today);
-// { start: 2026-12-13, end: 2026-12-19 } — inclusive
-
-formatPlainDate(today, "EEEE, d MMMM yyyy 'г.'", { locale: 'ru-RU' });
-// 'суббота, 19 декабря 2026 г.'
-
-parsePlainDate('12 марта 2026', 'd MMMM yyyy', { locale: 'ru-RU' });
-// { year: 2026, month: 3, day: 12 }
+pnpm add @kernui/datepicker
 ```
 
 ```tsx
-// 4. Or drop the React picker into a component
 import { useState } from 'react';
-import { DatePicker, type PlainDate } from '@kern-ui/datepicker';
-import '@kern-ui/datepicker/styles.css';
+import { DatePicker, type PlainDate } from '@kernui/datepicker';
+import '@kernui/datepicker/styles.css';
 
 export function StartDateField() {
   const [date, setDate] = useState<PlainDate | null>(null);
@@ -94,7 +57,20 @@ export function StartDateField() {
 The stylesheet resolves Kern UI's `--kern-*` tokens with built-in light/dark fallbacks — import it
 once and it follows `data-kern-theme` when Kern UI is present, or the system colour scheme on its
 own. The React entry is marked `"use client"`; import engine functions from
-`@kern-ui/datepicker/engine` in server components or Node.
+`@kernui/datepicker/engine` in server components or Node.
+
+Engine-only usage (formatting, presets, constraints) works without React too:
+
+```ts
+import { createPlainDate, formatPlainDate, getPresetRange } from '@kernui/datepicker';
+
+const today = createPlainDate(2026, 12, 19);
+getPresetRange('last7Days', today);
+// { start: 2026-12-13, end: 2026-12-19 }
+
+formatPlainDate(today, "EEEE, d MMMM yyyy 'г.'", { locale: 'ru-RU' });
+// 'суббота, 19 декабря 2026 г.'
+```
 
 ## Why Kern Datepicker
 
@@ -137,7 +113,7 @@ import {
   differenceInDays,
   fromISODateString,
   toISODateString,
-} from '@kern-ui/datepicker';
+} from '@kernui/datepicker';
 
 addMonths(createPlainDate(2026, 1, 31), 1); // { year: 2026, month: 2, day: 28 } — clamped to month end
 addMonths(createPlainDate(2024, 1, 31), 1); // { year: 2024, month: 2, day: 29 } — leap year
@@ -156,7 +132,7 @@ import {
   getISOWeekNumber,
   getISOWeekYear,
   getMonthGrid,
-} from '@kern-ui/datepicker';
+} from '@kernui/datepicker';
 
 getISOWeekNumber(createPlainDate(2021, 1, 1)); // 53
 getISOWeekYear(createPlainDate(2021, 1, 1)); // 2020 — week 53 belongs to the previous year
@@ -170,7 +146,7 @@ february[0].weekNumber; // 5
 ### Localised formatting and parsing
 
 ```ts
-import { createPlainDate, formatPlainDate, parsePlainDate } from '@kern-ui/datepicker';
+import { createPlainDate, formatPlainDate, parsePlainDate } from '@kernui/datepicker';
 
 const date = createPlainDate(2026, 3, 12); // Thursday
 
@@ -199,7 +175,7 @@ import {
   getPresetRange,
   getPresetRanges,
   toISODateString,
-} from '@kern-ui/datepicker';
+} from '@kernui/datepicker';
 
 const today = createPlainDate(2026, 12, 19); // Saturday
 const show = (range) => [range.start, range.end].map(toISODateString).join(' … ');
@@ -224,7 +200,7 @@ import {
   nextRangeOnSelect,
   toISODateString,
   validateRange,
-} from '@kern-ui/datepicker';
+} from '@kernui/datepicker';
 
 const booked = new Set(['2026-12-16']);
 const limits = {
@@ -292,7 +268,7 @@ The month grid behind `DatePicker`, exported on its own for custom popovers and 
   explicit `today` override for deterministic tests and snapshots.
 
 ```tsx
-import { Calendar, createPlainDate } from '@kern-ui/datepicker';
+import { Calendar, createPlainDate } from '@kernui/datepicker';
 
 <Calendar
   value={date}
@@ -320,7 +296,7 @@ They will build on the same engine functions (`nextRangeOnSelect`, `validateRang
 - [x] Documentation site with a live playground
 - [x] `Calendar` and `DatePicker` React components with styles
 - [x] Built-in English and Russian UI messages for the components
-- [ ] Publish `@kern-ui/datepicker` to npm
+- [x] Publish `@kernui/datepicker` to npm
 - [ ] Engine: time zones and DST-safe conversions
 - [ ] `DateRangePicker`, `DateTimePicker`, `TimePicker`
 - [ ] Headless hooks and compound primitives
@@ -330,7 +306,7 @@ They will build on the same engine functions (`nextRangeOnSelect`, `validateRang
 
 ```
 packages/
-  datepicker/    @kern-ui/datepicker — engine, Calendar, DatePicker and stylesheet (ESM + CJS + types)
+  datepicker/    @kernui/datepicker — engine, Calendar, DatePicker and stylesheet (ESM + CJS + types)
 apps/
   docs/          Documentation site (Next.js, static export) with the live preset explorer and
                  generated Engine API reference
@@ -353,7 +329,7 @@ Documentation lives alongside the code:
 
 - The engine reference text and runnable examples are in `apps/docs/lib/engine-docs.ts`; the page is
   `apps/docs/app/engine/page.tsx`.
-- API cards are generated from TypeScript sources — run `pnpm --filter @kern-ui/datepicker-docs api`
+- API cards are generated from TypeScript sources — run `pnpm --filter @kernui/datepicker-docs api`
   (or any docs build) after changing an export or its JSDoc; the output is
   `apps/docs/generated/engine-api.json`.
 

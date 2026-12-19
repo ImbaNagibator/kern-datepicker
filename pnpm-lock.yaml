@@ -41,7 +41,7 @@ importers:
 
   apps/docs:
     dependencies:
-      '@kern-ui/datepicker':
+      '@kernui/datepicker':
         specifier: workspace:*
         version: link:../../packages/datepicker
       next:

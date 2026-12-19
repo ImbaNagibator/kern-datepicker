@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import { PresetExplorer } from '../components/PresetExplorer';
 
-const installSnippet = `# @kern-ui/datepicker is not on npm yet — build it from the repository
+const installSnippet = `# @kernui/datepicker is not on npm yet — build it from the repository
 git clone https://github.com/ImbaNagibator/kern-datepicker.git
 cd kern-datepicker && pnpm install && pnpm build
 
 # package.json of your app
-"dependencies": { "@kern-ui/datepicker": "file:../kern-datepicker/packages/datepicker" }`;
+"dependencies": { "@kernui/datepicker": "file:../kern-datepicker/packages/datepicker" }`;
 
 const features = [
   {
@@ -72,7 +72,7 @@ const engineSnippet = `import {
   getPresetRange,
   parsePlainDate,
   validateRange,
-} from '@kern-ui/datepicker';
+} from '@kernui/datepicker';
 
 const today = createPlainDate(2026, 12, 19);
 const range = getPresetRange('last7Days', today);
@@ -87,8 +87,8 @@ parsePlainDate('12 марта 2026', 'd MMMM yyyy', { locale: 'ru-RU' });
 validateRange({ start: range.start, end: range.end }, { minNights: 2, maxNights: 30 });
 // { valid: true }`;
 
-const plannedApiSnippet = `import { DateRangePicker } from '@kern-ui/datepicker';
-import '@kern-ui/datepicker/styles.css';
+const plannedApiSnippet = `import { DateRangePicker } from '@kernui/datepicker';
+import '@kernui/datepicker/styles.css';
 
 <DateRangePicker
   value={range}
@@ -140,8 +140,8 @@ export default function HomePage() {
             <p className="dp-hero__note">
               <span className="dp-note-badge">Heads-up</span>
               <span>
-                @kern-ui/datepicker is not published to npm yet — the snippet links the built
-                package straight from the repository. An npm release is on the roadmap.
+                @kernui/datepicker is not published to npm yet — the snippet links the built package
+                straight from the repository. An npm release is on the roadmap.
               </span>
             </p>
           </div>
@@ -194,7 +194,7 @@ export default function HomePage() {
             <h2 className="dp-section__title">The engine is already running in your browser</h2>
             <p className="dp-lead">
               Pick a reference date and a preset. Every range below is computed by the published{' '}
-              <code>@kern-ui/datepicker</code> package, not hard-coded.
+              <code>@kernui/datepicker</code> package, not hard-coded.
             </p>
           </div>
           <div className="dp-playground__grid">

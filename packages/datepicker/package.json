@@ -1,5 +1,5 @@
 {
-  "name": "@kern-ui/datepicker",
+  "name": "@kernui/datepicker",
   "version": "0.1.0",
   "description": "Accessible, dependency-free date and time picker toolkit for React.",
   "keywords": [
