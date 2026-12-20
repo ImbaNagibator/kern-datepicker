@@ -1,6 +1,6 @@
 {
   "name": "@kernui/datepicker",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Accessible, dependency-free date and time picker components for React: Calendar, DatePicker, Intl formatting and parsing, presets and range constraints on a pure TypeScript engine.",
   "keywords": [
     "react",
