@@ -2,12 +2,19 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { LiveEditor, LiveError, LivePreview, LiveProvider } from 'react-live';
-import { Calendar, DatePicker, createPlainDate, toISODateString } from '@kernui/datepicker';
+import {
+  Calendar,
+  DatePicker,
+  DateRangePicker,
+  RangeCalendar,
+  createPlainDate,
+  toISODateString,
+} from '@kernui/datepicker';
 import api from '../generated/components-api.json';
 import { copyText } from '../lib/clipboard';
 
 type Value = string | boolean;
-type Slug = 'date-picker' | 'calendar';
+type Slug = 'date-picker' | 'calendar' | 'date-range-picker' | 'range-calendar';
 
 interface Control {
   prop: string;
@@ -63,14 +70,78 @@ const CONTROLS: Record<Slug, Control[]> = {
       default: 'none',
     },
   ],
+  'date-range-picker': [
+    { prop: 'locale', options: ['en-US', 'ru-RU', 'de-DE'], default: 'en-US' },
+    { prop: 'weekStartsOn', options: ['1', '0'], default: '1' },
+    {
+      prop: 'format',
+      options: ['default', 'yyyy-MM-dd', 'dd.MM.yyyy', 'd MMMM yyyy'],
+      default: 'default',
+    },
+    { prop: 'numberOfMonths', options: ['responsive', '1', '2'], default: 'responsive' },
+    {
+      prop: 'presets',
+      label: 'presets',
+      options: ['none', 'last7Days,thisMonth', 'all'],
+      default: 'none',
+    },
+    { prop: 'minNights', options: ['0', '1', '2', '3'], default: '1' },
+    { prop: 'maxNights', options: ['none', '7', '14', '30'], default: 'none' },
+    { prop: 'clearable', default: true },
+    { prop: 'showWeekNumbers', default: false },
+    { prop: 'disabled', default: false },
+    { prop: 'required', default: false },
+    { prop: 'error', label: 'error message', default: false },
+    {
+      prop: 'constraints',
+      label: 'constraints (min/max/isDateDisabled)',
+      options: ['none', 'dec-jan', 'weekdays-only', 'booked'],
+      default: 'none',
+    },
+  ],
+  'range-calendar': [
+    { prop: 'locale', options: ['en-US', 'ru-RU', 'de-DE'], default: 'en-US' },
+    { prop: 'weekStartsOn', options: ['1', '0'], default: '1' },
+    { prop: 'numberOfMonths', options: ['1', '2'], default: '2' },
+    {
+      prop: 'defaultValue',
+      label: 'selected range',
+      options: ['none', '2026-12-10..14'],
+      default: '2026-12-10..14',
+    },
+    { prop: 'minNights', options: ['0', '1', '2'], default: '1' },
+    { prop: 'showWeekNumbers', default: false },
+    { prop: 'showOutsideDays', default: true },
+    { prop: 'fixedWeeks', default: true },
+    {
+      prop: 'constraints',
+      label: 'constraints (min/max/isDateDisabled)',
+      options: ['none', 'dec-jan', 'weekdays-only', 'booked'],
+      default: 'none',
+    },
+  ],
 };
 
-const SCOPE = { DatePicker, Calendar, createPlainDate, toISODateString };
+const SCOPE = {
+  DatePicker,
+  Calendar,
+  DateRangePicker,
+  RangeCalendar,
+  createPlainDate,
+  toISODateString,
+};
 
 const API = api as Record<string, { props: Array<{ name: string; description: string }> }>;
 
+const API_NAMES: Record<Slug, string> = {
+  'date-picker': 'DatePicker',
+  calendar: 'Calendar',
+  'date-range-picker': 'DateRangePicker',
+  'range-calendar': 'RangeCalendar',
+};
+
 function apiName(slug: Slug): string {
-  return slug === 'date-picker' ? 'DatePicker' : 'Calendar';
+  return API_NAMES[slug];
 }
 
 function defaultsFor(slug: Slug): Record<string, Value> {
@@ -126,17 +197,69 @@ function buildBody(slug: Slug, v: Record<string, Value>): string {
     return lines.join('\n');
   }
 
+  if (slug === 'calendar') {
+    const lines = [
+      '<Calendar',
+      `  locale=${str(v.locale)}`,
+      `  defaultMonth={${DATES(2026, 12, 1)}}`,
+    ];
+    if (v.weekStartsOn !== '1') lines.push(`  weekStartsOn={0}`);
+    if (v.value === '2026-12-19') lines.push(`  value={${DATES(2026, 12, 19)}}`);
+    lines.push(`  today={${DATES(2026, 12, 19)}}`);
+    if (!v.showWeekNumbers) lines.push(`  showWeekNumbers={false}`);
+    if (!v.showOutsideDays) lines.push(`  showOutsideDays={false}`);
+    if (!v.fixedWeeks) lines.push(`  fixedWeeks={false}`);
+    lines.push(...constraintLines(String(v.constraints)));
+    lines.push('/>');
+    return lines.join('\n');
+  }
+
+  if (slug === 'date-range-picker') {
+    const lines = ['<DateRangePicker', `  label="Stay dates"`, `  locale=${str(v.locale)}`];
+    if (v.format !== 'default') lines.push(`  format=${str(v.format)}`);
+    if (v.weekStartsOn !== '1') lines.push(`  weekStartsOn={0}`);
+    if (v.numberOfMonths !== 'responsive') {
+      lines.push(`  numberOfMonths={${Number(v.numberOfMonths)}}`);
+    }
+    if (v.presets === 'all') lines.push('  presets');
+    else if (v.presets !== 'none') {
+      lines.push(
+        `  presets={[${String(v.presets)
+          .split(',')
+          .map((name) => str(name))
+          .join(', ')}]}`,
+      );
+    }
+    if (v.minNights !== '0') lines.push(`  minNights={${Number(v.minNights)}}`);
+    if (v.maxNights !== 'none') lines.push(`  maxNights={${Number(v.maxNights)}}`);
+    lines.push(
+      `  defaultValue={{ start: ${DATES(2026, 12, 10)}, end: ${DATES(2026, 12, 14)} }}`,
+      `  today={${DATES(2026, 12, 19)}}`,
+    );
+    for (const flag of ['clearable', 'showWeekNumbers', 'disabled', 'required']) {
+      if (v[flag]) lines.push(`  ${flag}`);
+    }
+    if (v.error) lines.push(`  error="Pick both dates."`);
+    lines.push(...constraintLines(String(v.constraints)));
+    lines.push('/>');
+    return lines.join('\n');
+  }
+
   const lines = [
-    '<Calendar',
+    '<RangeCalendar',
     `  locale=${str(v.locale)}`,
+    `  numberOfMonths={${Number(v.numberOfMonths)}}`,
     `  defaultMonth={${DATES(2026, 12, 1)}}`,
+    `  today={${DATES(2026, 12, 19)}}`,
   ];
   if (v.weekStartsOn !== '1') lines.push(`  weekStartsOn={0}`);
-  if (v.value === '2026-12-19') lines.push(`  value={${DATES(2026, 12, 19)}}`);
-  lines.push(`  today={${DATES(2026, 12, 19)}}`);
-  if (!v.showWeekNumbers) lines.push(`  showWeekNumbers={false}`);
-  if (!v.showOutsideDays) lines.push(`  showOutsideDays={false}`);
-  if (!v.fixedWeeks) lines.push(`  fixedWeeks={false}`);
+  if (v.defaultValue !== 'none') {
+    lines.push(`  defaultValue={{ start: ${DATES(2026, 12, 10)}, end: ${DATES(2026, 12, 14)} }}`);
+  }
+  if (v.minNights !== '0') lines.push(`  minNights={${Number(v.minNights)}}`);
+  if (v.showWeekNumbers) lines.push('  showWeekNumbers');
+  if (!v.showOutsideDays) lines.push('  showOutsideDays={false}');
+  if (!v.fixedWeeks) lines.push('  fixedWeeks={false}');
   lines.push(...constraintLines(String(v.constraints)));
   lines.push('/>');
   return lines.join('\n');
@@ -145,6 +268,8 @@ function buildBody(slug: Slug, v: Record<string, Value>): string {
 const IMPORT_HEADERS: Record<Slug, string> = {
   'date-picker': `import { DatePicker, createPlainDate } from '@kernui/datepicker';\nimport '@kernui/datepicker/styles.css';`,
   calendar: `import { Calendar, createPlainDate } from '@kernui/datepicker';\nimport '@kernui/datepicker/styles.css';`,
+  'date-range-picker': `import { DateRangePicker, createPlainDate } from '@kernui/datepicker';\nimport '@kernui/datepicker/styles.css';`,
+  'range-calendar': `import { RangeCalendar, createPlainDate } from '@kernui/datepicker';\nimport '@kernui/datepicker/styles.css';`,
 };
 
 export interface ComponentPlaygroundProps {
@@ -218,7 +343,9 @@ export function ComponentPlayground({ slug }: ComponentPlaygroundProps) {
   const note =
     slug === 'date-picker'
       ? '“today” is fixed to 19 December 2026 in the preview. The field is uncontrolled with a defaultValue, so clearing works without extra state.'
-      : '“today” is fixed to 19 December 2026. The preview shows the selected day from the value prop; use onSelect in your own state to react to clicks.';
+      : slug === 'calendar'
+        ? '“today” is fixed to 19 December 2026. The preview shows the selected day from the value prop; use onSelect in your own state to react to clicks.'
+        : '“today” is fixed to 19 December 2026. Open the popover, pick a start and an end date, or use presets and typed input; invalid ranges explain why.';
 
   return (
     <LiveProvider code={code} scope={SCOPE} language="tsx">

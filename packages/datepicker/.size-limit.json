@@ -1,7 +1,7 @@
 [
   {
-    "name": "ESM bundle with Calendar + DatePicker, minified + brotli (React external)",
+    "name": "ESM bundle with Calendar, DatePicker, RangeCalendar and DateRangePicker, minified + brotli (React external)",
     "path": "dist/index.js",
-    "limit": "8 kB"
+    "limit": "13 kB"
   }
 ]

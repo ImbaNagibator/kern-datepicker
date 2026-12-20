@@ -45,7 +45,7 @@ const features = [
 
 const stats = [
   { value: '66', label: 'engine exports' },
-  { value: '216', label: 'tests' },
+  { value: '242', label: 'tests' },
   { value: '4', label: 'time zones in CI' },
   { value: '0', label: 'runtime dependencies' },
 ];
@@ -64,7 +64,11 @@ const roadmap: Array<{ label: string; done: boolean }> = [
     done: true,
   },
   { label: 'Engine: time zones and DST-safe conversions', done: false },
-  { label: 'DateRangePicker, DateTimePicker, TimePicker and headless hooks', done: false },
+  {
+    label: 'DateRangePicker and RangeCalendar: two-month grid, presets, nights limits, en/ru',
+    done: true,
+  },
+  { label: 'DateTimePicker, TimePicker and headless hooks', done: false },
   {
     label: 'Optional modules: recurrence, natural-language input, availability slots',
     done: false,
@@ -116,7 +120,7 @@ export default function HomePage() {
         <div className="dp-container dp-hero__inner">
           <span className="dp-eyebrow">
             <span className="dp-eyebrow__dot" aria-hidden="true" />
-            Early preview · v0.1.0 · engine + components · available on npm · MIT
+            Early preview · v0.2.0 · engine + components · available on npm · MIT
           </span>
           <h1 className="dp-hero__title">
             Dates, ranges and time zones —{' '}
@@ -127,8 +131,9 @@ export default function HomePage() {
             its own repository as the flagship sibling of Kern UI. A pure TypeScript engine — civil
             dates, ISO weeks, month grids, Intl formatting and parsing, range presets and
             constraints, 66 documented exports, zero dependencies — powers the first React
-            components: Calendar and DatePicker, with full keyboard support, localised names and
-            token-driven styles. DateRangePicker, DateTimePicker and TimePicker come next.
+            components: Calendar, DatePicker, DateRangePicker and RangeCalendar, with two-month
+            desktop range grids, hover previews, presets, full keyboard support, localised names and
+            token-driven styles. DateTimePicker and TimePicker come next.
           </p>
           <div className="dp-actions">
             <Link className="dp-button" href="/components/date-picker/">
@@ -270,9 +275,9 @@ export default function HomePage() {
             <li className="dp-arch__step">
               <h3>Components</h3>
               <p>
-                Styled <code>DatePicker</code>, <code>DateRangePicker</code>,{' '}
-                <code>DateTimePicker</code>, <code>TimePicker</code> and <code>Calendar</code> are
-                built on the same primitives, so you can drop down a level whenever you need to.
+                Styled <code>Calendar</code>, <code>DatePicker</code>, <code>RangeCalendar</code>{' '}
+                and <code>DateRangePicker</code> are built on the same primitives, with{' '}
+                <code>DateTimePicker</code> and <code>TimePicker</code> coming next.
               </p>
             </li>
           </ol>

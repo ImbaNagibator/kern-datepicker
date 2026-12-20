@@ -8,7 +8,7 @@ import { withCustomConfig } from 'react-docgen-typescript';
 // prose); string-literal unions are rendered the way they are written in
 // source.
 
-const COMPONENTS = ['DatePicker', 'Calendar'];
+const COMPONENTS = ['DatePicker', 'Calendar', 'RangeCalendar', 'DateRangePicker'];
 
 const docsRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = resolve(docsRoot, '../..');

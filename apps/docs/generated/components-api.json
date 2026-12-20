@@ -288,5 +288,393 @@
         "defaultValue": null
       }
     ]
+  },
+  "RangeCalendar": {
+    "description": "Range calendar with one or two months side by side. The first click chooses\nthe start date, hovering or moving focus previews the future range and the\nsecond click completes it. Reversed picks are ordered automatically,\ninvalid ranges report a localised reason and restart from the clicked day,\nand only complete, validated ranges are emitted through `onChange`.",
+    "props": [
+      {
+        "name": "value",
+        "description": "Selected range (controlled), or `null` when nothing is selected.",
+        "required": false,
+        "type": "DateRange | null",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultValue",
+        "description": "Initial range for uncontrolled usage.",
+        "required": false,
+        "type": "DateRange | null",
+        "defaultValue": "null"
+      },
+      {
+        "name": "onChange",
+        "description": "Called with the completed, validated range when the user picks the end date.",
+        "required": false,
+        "type": "((value: DateRange | null) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "numberOfMonths",
+        "description": "Number of months shown side by side.",
+        "required": false,
+        "type": "1 | 2",
+        "defaultValue": "1"
+      },
+      {
+        "name": "min",
+        "description": "Earliest selectable date (inclusive).",
+        "required": false,
+        "type": "PlainDate",
+        "defaultValue": null
+      },
+      {
+        "name": "max",
+        "description": "Latest selectable date (inclusive).",
+        "required": false,
+        "type": "PlainDate",
+        "defaultValue": null
+      },
+      {
+        "name": "isDateDisabled",
+        "description": "Return true to disable a specific date.",
+        "required": false,
+        "type": "((date: PlainDate) => boolean)",
+        "defaultValue": null
+      },
+      {
+        "name": "minNights",
+        "description": "Minimum number of nights between the bounds.",
+        "required": false,
+        "type": "number",
+        "defaultValue": "0"
+      },
+      {
+        "name": "maxNights",
+        "description": "Maximum number of nights between the bounds. No limit by default.",
+        "required": false,
+        "type": "number",
+        "defaultValue": null
+      },
+      {
+        "name": "requireAllDaysAllowed",
+        "description": "Require every day inside the range to be allowed.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "true"
+      },
+      {
+        "name": "month",
+        "description": "Visible first month (controlled).",
+        "required": false,
+        "type": "PlainDate",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultMonth",
+        "description": "Initial visible first month for uncontrolled usage.",
+        "required": false,
+        "type": "PlainDate",
+        "defaultValue": null
+      },
+      {
+        "name": "onMonthChange",
+        "description": "Called whenever the visible months change.",
+        "required": false,
+        "type": "((month: PlainDate) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "locale",
+        "description": "BCP 47 locale for month and weekday names and built-in strings.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "en-US"
+      },
+      {
+        "name": "weekStartsOn",
+        "description": "First day of the week. Defaults to Monday (1).",
+        "required": false,
+        "type": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+        "defaultValue": "1"
+      },
+      {
+        "name": "showWeekNumbers",
+        "description": "Show ISO 8601 week numbers as the first column of each month.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "showOutsideDays",
+        "description": "Render days that belong to the previous or next month.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "true"
+      },
+      {
+        "name": "fixedWeeks",
+        "description": "Always render six rows so the calendar height stays stable.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "true"
+      },
+      {
+        "name": "today",
+        "description": "Overrides \"today\" — useful for tests and deterministic snapshots.",
+        "required": false,
+        "type": "PlainDate",
+        "defaultValue": null
+      },
+      {
+        "name": "messages",
+        "description": "Partial overrides for the built-in UI strings.",
+        "required": false,
+        "type": "Partial<DateRangePickerMessages>",
+        "defaultValue": null
+      },
+      {
+        "name": "onInvalidRange",
+        "description": "Called when a picked second date produces an invalid range.",
+        "required": false,
+        "type": "((reason: RangeInvalidReason, candidate: DateRange) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "className",
+        "description": "Additional class names for the root element.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      }
+    ]
+  },
+  "DateRangePicker": {
+    "description": "Date range input pair with one shared calendar popover. Users can pick the\nstart and end dates on a one- or two-month calendar, choose from optional\npresets, or type both dates in the configured pattern. Only complete ranges\nthat pass `min`/`max`/`isDateDisabled`/night limits are emitted through\n`onChange`; invalid picks and typed input explain why in localised messages.",
+    "props": [
+      {
+        "name": "value",
+        "description": "Selected range (controlled), or `null` when nothing is selected.",
+        "required": false,
+        "type": "DateRange | null",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultValue",
+        "description": "Initial range for uncontrolled usage.",
+        "required": false,
+        "type": "DateRange | null",
+        "defaultValue": "null"
+      },
+      {
+        "name": "onChange",
+        "description": "Called with the completed range, or `null` when cleared.",
+        "required": false,
+        "type": "((value: DateRange | null) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "locale",
+        "description": "BCP 47 locale for month names, the default format pattern and built-in\nstrings. English and Russian dictionaries ship in the box.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "en-US"
+      },
+      {
+        "name": "weekStartsOn",
+        "description": "First day of the week. Defaults to Monday (1).",
+        "required": false,
+        "type": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+        "defaultValue": "1"
+      },
+      {
+        "name": "format",
+        "description": "Token pattern used to display and parse typed input. Defaults to the\nlocale's two-digit numeric format.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "min",
+        "description": "Earliest selectable date (inclusive).",
+        "required": false,
+        "type": "PlainDate",
+        "defaultValue": null
+      },
+      {
+        "name": "max",
+        "description": "Latest selectable date (inclusive).",
+        "required": false,
+        "type": "PlainDate",
+        "defaultValue": null
+      },
+      {
+        "name": "isDateDisabled",
+        "description": "Return true to disable a specific date.",
+        "required": false,
+        "type": "((date: PlainDate) => boolean)",
+        "defaultValue": null
+      },
+      {
+        "name": "minNights",
+        "description": "Minimum number of nights between the bounds.",
+        "required": false,
+        "type": "number",
+        "defaultValue": "0"
+      },
+      {
+        "name": "maxNights",
+        "description": "Maximum number of nights between the bounds. No limit by default.",
+        "required": false,
+        "type": "number",
+        "defaultValue": null
+      },
+      {
+        "name": "requireAllDaysAllowed",
+        "description": "Require every day inside the range to be allowed.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "true"
+      },
+      {
+        "name": "presets",
+        "description": "Presets shown beside the calendar: `true` for all built-ins, a subset of\npreset names, or custom `{ label, range }` items. Disabled by default.",
+        "required": false,
+        "type": "DateRangePresetsProp",
+        "defaultValue": "false"
+      },
+      {
+        "name": "numberOfMonths",
+        "description": "Number of months shown side by side. Defaults to 2 on screens at least\n760px wide and 1 on narrower screens.",
+        "required": false,
+        "type": "1 | 2",
+        "defaultValue": null
+      },
+      {
+        "name": "showWeekNumbers",
+        "description": "Show ISO 8601 week numbers in the calendars.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "clearable",
+        "description": "Show a clear button while a range is selected and allow clearing by typing.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "startLabel",
+        "description": "Visible or accessible label of the start-date field.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "endLabel",
+        "description": "Visible or accessible label of the end-date field.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "label",
+        "description": "Optional group label describing both fields.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "description",
+        "description": "Helper text shown under the control while there is no error.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "error",
+        "description": "Validation message. Marks the control invalid and replaces the description.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "disabled",
+        "description": "Disable the control completely.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "readOnly",
+        "description": "Keep the values visible but prevent typing, clearing and opening the calendar.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "required",
+        "description": "Mark the fields as required for assistive technology and native forms.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "startPlaceholder",
+        "description": "Placeholder for an empty start-date input.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "endPlaceholder",
+        "description": "Placeholder for an empty end-date input.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "id",
+        "description": "Id for the group; individual inputs use `-start` and `-end` suffixes.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "name",
+        "description": "Form field name. Renders hidden `${name}-start` and `${name}-end` ISO inputs.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "className",
+        "description": "Additional class names for the root element.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "messages",
+        "description": "Partial overrides for the built-in UI strings.",
+        "required": false,
+        "type": "Partial<DateRangePickerMessages>",
+        "defaultValue": null
+      },
+      {
+        "name": "today",
+        "description": "Overrides \"today\" — useful for tests and deterministic snapshots.",
+        "required": false,
+        "type": "PlainDate",
+        "defaultValue": null
+      },
+      {
+        "name": "invalid",
+        "description": "Force the invalid visual state without an error message.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      }
+    ]
   }
 }

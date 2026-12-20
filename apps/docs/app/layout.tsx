@@ -7,7 +7,7 @@ import '@kernui/datepicker/styles.css';
 import './globals.css';
 
 const DESCRIPTION =
-  'An accessible, dependency-free date and time picker toolkit for React: civil-date engine, Intl formatting and parsing, range presets and constraint helpers, with a styled picker on the roadmap.';
+  'An accessible, dependency-free date and time picker toolkit for React: civil-date engine, Intl formatting and parsing, Calendar, DatePicker, DateRangePicker and RangeCalendar with two-month range grids, presets and constraint helpers.';
 
 const SITE_TITLE = 'Kern Datepicker — React date and time picker without the date library';
 
@@ -57,8 +57,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fafafa' },
-    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
+    { media: '(prefers-color-scheme: light)', color: '#f5f0e6' },
+    { media: '(prefers-color-scheme: dark)', color: '#14120f' },
   ],
 };
 
@@ -87,6 +87,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <div className="dp-header__right">
               <nav className="dp-nav" aria-label="Primary">
                 <Link href="/components/">Components</Link>
+                <Link className="dp-nav__lab" href="/lab/">
+                  Lab
+                </Link>
                 <Link className="dp-nav__roadmap" href="/#roadmap">
                   Roadmap
                 </Link>

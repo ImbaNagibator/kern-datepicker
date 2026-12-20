@@ -4,9 +4,13 @@ import { useState } from 'react';
 import {
   Calendar,
   DatePicker,
+  DateRangePicker,
+  RangeCalendar,
   addMonths,
+  countNights,
   createPlainDate,
   toISODateString,
+  type DateRange,
   type PlainDate,
 } from '@kernui/datepicker';
 
@@ -227,6 +231,146 @@ export function CalendarConstraintsDemo() {
         />
       </div>
       <ValueReadout value={date} />
+    </div>
+  );
+}
+
+function RangeReadout({ value }: { value: DateRange | null }) {
+  const nights = value ? countNights(value) : null;
+  return (
+    <p className="dp-demo__value">
+      <span>onChange</span>
+      <code>
+        {value
+          ? `${toISODateString(value.start)} → ${toISODateString(value.end)} · ${nights} ${
+              nights === 1 ? 'night' : 'nights'
+            }`
+          : 'null'}
+      </code>
+    </p>
+  );
+}
+
+export function DateRangePickerBasicDemo() {
+  const [range, setRange] = useState<DateRange | null>({
+    start: createPlainDate(2026, 12, 10),
+    end: createPlainDate(2026, 12, 14),
+  });
+
+  return (
+    <div className="dp-demo-stack">
+      <div className="dp-demo-range">
+        <DateRangePicker
+          label="Stay dates"
+          today={TODAY}
+          value={range}
+          onChange={setRange}
+          clearable
+          minNights={1}
+          maxNights={14}
+        />
+      </div>
+      <RangeReadout value={range} />
+    </div>
+  );
+}
+
+export function DateRangePickerPresetsDemo() {
+  const [range, setRange] = useState<DateRange | null>(null);
+
+  return (
+    <div className="dp-demo-stack">
+      <div className="dp-demo-range">
+        <DateRangePicker
+          label="Booking window"
+          today={TODAY}
+          value={range}
+          onChange={setRange}
+          presets={['last7Days', 'thisMonth', 'lastMonth']}
+          minNights={1}
+          clearable
+        />
+      </div>
+      <RangeReadout value={range} />
+    </div>
+  );
+}
+
+export function DateRangePickerConstraintsDemo() {
+  const [range, setRange] = useState<DateRange | null>({
+    start: createPlainDate(2026, 12, 20),
+    end: createPlainDate(2026, 12, 23),
+  });
+  const booked = new Set(['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01']);
+
+  return (
+    <div className="dp-demo-stack">
+      <div className="dp-demo-range">
+        <DateRangePicker
+          label="Trip dates"
+          description="Weekdays in demand are bookable; holidays are unavailable."
+          today={TODAY}
+          value={range}
+          onChange={setRange}
+          min={START}
+          max={END}
+          isDateDisabled={(value) => booked.has(toISODateString(value))}
+          minNights={2}
+          maxNights={21}
+          clearable
+        />
+      </div>
+      <RangeReadout value={range} />
+    </div>
+  );
+}
+
+export function DateRangePickerLocaleDemo() {
+  const [range, setRange] = useState<DateRange | null>({
+    start: createPlainDate(2026, 12, 10),
+    end: createPlainDate(2026, 12, 13),
+  });
+
+  return (
+    <div className="dp-demo-stack">
+      <div className="dp-demo-range">
+        <DateRangePicker
+          label="Даты поездки"
+          locale="ru-RU"
+          today={TODAY}
+          value={range}
+          onChange={setRange}
+          presets
+          showWeekNumbers
+          clearable
+        />
+      </div>
+      <RangeReadout value={range} />
+    </div>
+  );
+}
+
+export function RangeCalendarBasicDemo() {
+  const [range, setRange] = useState<DateRange | null>({
+    start: createPlainDate(2026, 12, 10),
+    end: createPlainDate(2026, 12, 14),
+  });
+
+  return (
+    <div className="dp-demo-stack">
+      <div className="dp-demo-calendar dp-demo-calendar--wide">
+        <RangeCalendar
+          numberOfMonths={2}
+          defaultValue={range ?? undefined}
+          onChange={setRange}
+          today={TODAY}
+          defaultMonth={START}
+          minNights={1}
+          maxNights={21}
+          showWeekNumbers
+        />
+      </div>
+      <RangeReadout value={range} />
     </div>
   );
 }
