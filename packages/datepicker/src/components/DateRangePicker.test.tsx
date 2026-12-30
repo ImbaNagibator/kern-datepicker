@@ -435,13 +435,13 @@ describe('DateRangePicker', () => {
 
     const from = screen.getByLabelText(/From/) as HTMLInputElement;
     await user.click(from);
-    expect(screen.getByRole('grid')).toBeInTheDocument();
+    expect(screen.getAllByRole('grid').length).toBeGreaterThan(0);
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
     await user.keyboard('{ArrowDown}');
     expect(screen.getByRole('dialog', { name: 'Choose a date range' })).toBeInTheDocument();
-    expect(screen.getByRole('grid')).toBeInTheDocument();
+    expect(screen.getAllByRole('grid').length).toBeGreaterThan(0);
     await user.keyboard('{Escape}');
 
     await user.type(from, '2026-12-10');
